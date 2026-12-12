@@ -20,12 +20,12 @@
         <div class="card overflow-hidden lg:col-span-2">
             <h2 class="border-b border-slate-100 px-5 py-4 font-semibold text-ink">{{ __('المستخدمون') }}</h2>
             <table class="table-base">
-                <thead><tr><th>{{ __('الاسم') }}</th><th>{{ __('البريد') }}</th><th>{{ __('الدور') }}</th><th>{{ __('آخر دخول') }}</th><th>{{ __('الحالة') }}</th>@if(auth()->user()->hasRole('developer'))<th></th>@endif</tr></thead>
+                <thead><tr><th>{{ __('الاسم') }}</th><th>{{ __('البريد والجوال') }}</th><th>{{ __('الدور') }}</th><th>{{ __('آخر دخول') }}</th><th>{{ __('الحالة') }}</th>@if(auth()->user()->hasRole('developer'))<th></th>@endif</tr></thead>
                 <tbody>
                 @foreach($company->users as $u)
                     <tr x-data="{ remove: false }">
                         <td class="font-medium">{{ $u->name }}</td>
-                        <td dir="ltr" class="text-end text-xs">{{ $u->email }}</td>
+                        <td dir="ltr" class="text-end text-xs">{{ $u->email }}@if($u->phone)<a href="tel:{{ $u->phone }}" class="block text-slate-500 hover:text-brand-700">{{ $u->phone }}</a>@endif</td>
                         <td>{{ $u->role->label() }}</td>
                         <td class="text-xs text-slate-500">{{ $u->last_login_at?->format('Y-m-d H:i') ?? '—' }}</td>
                         <td><x-status :value="$u->is_active ? 'active' : 'suspended'" /></td>

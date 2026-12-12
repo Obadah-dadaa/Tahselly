@@ -61,6 +61,14 @@ class DeveloperAdminTest extends TestCase
         $this->actingAs($this->developer())->get(route('developer.companies.show', $company))->assertOk()->assertDontSee('impersonate');
     }
 
+    public function test_the_company_page_shows_each_users_mobile_when_given(): void
+    {
+        [$company] = $this->paidCompany();
+        User::factory()->create(['company_id' => $company->id, 'role' => Role::Manager, 'phone' => '+971501234567']);
+
+        $this->actingAs($this->developer())->get(route('developer.companies.show', $company))->assertOk()->assertSee('tel:+971501234567', false);
+    }
+
     public function test_cancelling_a_subscription_ends_the_companys_access(): void
     {
         [$company, $subscription, $owner] = $this->paidCompany();
