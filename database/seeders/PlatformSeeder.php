@@ -27,7 +27,7 @@ class PlatformSeeder extends Seeder
             ['services', 'services', 'الأعمال', 'Business', 199, 3, 5, 3000, true, true,
                 ['لوحة المالك والتحليلات', 'جدول تذكيرات مرن'],
                 ['Owner dashboard & analytics', 'Flexible reminder schedule']],
-            ['agency-pro', 'agency', 'الاحترافية', 'Professional', 279, 4, 10, 6000, false, true,
+            ['agency-pro', 'agency', 'الاحترافية', 'Professional', 249, 4, 10, 6000, false, true,
                 ['تصدير التقارير إلى Excel', 'تقارير أعمار ديون لكل عميل', 'أولوية في الدعم'],
                 ['Report exports to Excel', 'Per-client aging reports', 'Priority support']],
             ['accounting', 'accounting', 'المؤسسات', 'Enterprise', 299, 5, 20, 15000, false, true,

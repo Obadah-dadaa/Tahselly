@@ -87,7 +87,7 @@ class StripePaymentTest extends TestCase
 
         $this->assertSame('cs_test_123', $subscription->gateway_ref);
         Http::assertSent(fn (HttpRequest $request) => $request->url() === 'https://api.stripe.com/v1/checkout/sessions'
-            && $request['line_items'][0]['price_data']['unit_amount'] === 279000
+            && $request['line_items'][0]['price_data']['unit_amount'] === 249000
             && $request['line_items'][0]['price_data']['currency'] === 'aed'
             && (string) $request['client_reference_id'] === (string) $subscription->id);
     }
