@@ -1231,5 +1231,8 @@
     "ينتهي خلال :days يوم": "Ends in :days days",
     "عرض رأس السنة: خصم + شهر مجاناً · حتى 1 يناير": "New Year offer: discount + a free month · until 1 January",
     "عرض رأس السنة + شهر مجاناً": "New Year price + a free month",
-    "عرض رأس السنة: خصم :percent% على هذه الدفعة + شهر إضافي مجاناً فوق مدة اشتراكك.": "New Year offer: :percent% off this payment + an extra month free on top of your subscription."
+    "عرض رأس السنة: خصم :percent% على هذه الدفعة + شهر إضافي مجاناً فوق مدة اشتراكك.": "New Year offer: :percent% off this payment + an extra month free on top of your subscription.",
+    "قبل ما تطلع…": "Before you go…",
+    "على كل الباقات، ابتداءً من :price درهم شهرياً. ينتهي 1 يناير 2027.": "On every plan, from :price AED a month. Ends 1 January 2027.",
+    "شوف الأسعار": "See prices"
 }

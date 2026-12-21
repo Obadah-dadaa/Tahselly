@@ -351,6 +351,31 @@
     <span class="mx-2">·</span><a href="{{ route('legal.terms') }}" class="hover:text-brand-700">{{ __('شروط الاستخدام') }}</a>
     <span class="mx-2">·</span><a href="{{ route('legal.privacy') }}" class="hover:text-brand-700">{{ __('سياسة الخصوصية') }}</a>
 </footer>
+{{-- New Year offer reminder: once per browser, when the mouse leaves the page (desktop) or after 40 s (touch) --}}
+@guest
+@if(\App\Support\NewYearOffer::appliesTo(null))
+<div id="ny-popup" x-data="{ open: false, show() { if (localStorage.getItem('ny-popup')) return; localStorage.setItem('ny-popup', '1'); this.open = true } }"
+     x-init="setTimeout(() => matchMedia('(pointer: coarse)').matches && show(), 40000)"
+     @mouseout.document="! $event.relatedTarget && $event.clientY <= 0 && show()" @keydown.escape.window="open = false">
+    <div x-show="open" x-cloak x-transition.opacity class="fixed inset-0 z-50 grid place-items-center bg-night/80 p-4 backdrop-blur-sm" @click.self="open = false">
+        <div role="dialog" aria-modal="true" aria-labelledby="ny-popup-title" class="relative w-full max-w-md rounded-3xl bg-night p-8 text-center text-white shadow-2xl ring-1 ring-amber-300/60">
+            <button @click="open = false" class="absolute end-4 top-4 grid size-9 place-items-center rounded-full bg-white/10 hover:bg-white/20" aria-label="{{ __('إغلاق') }}">✕</button>
+            <span class="mx-auto grid size-14 place-items-center rounded-2xl bg-amber-400 text-lg font-black text-night">2027</span>
+            <p class="mt-5 text-sm font-semibold text-amber-200">{{ __('قبل ما تطلع…') }}</p>
+            <h2 id="ny-popup-title" class="mt-2 text-2xl font-bold">{{ __('عرض رأس السنة: خصم :percent% + شهر إضافي مجاناً', ['percent' => \App\Support\NewYearOffer::PERCENT]) }}</h2>
+            <p class="mt-3 text-slate-300">{{ __('على كل الباقات، ابتداءً من :price درهم شهرياً. ينتهي 1 يناير 2027.', ['price' => (int) round($plans->min('price') * (100 - \App\Support\NewYearOffer::PERCENT) / 100)]) }}</p>
+            <div class="mt-6 grid gap-3">
+                @if($trialOn)
+                    <a href="{{ route('trial.create') }}" class="btn-primary justify-center bg-brand-500 py-3 text-base hover:bg-brand-600">{{ __('جرّب مجاناً :days يوماً', ['days' => $trialDays]) }}</a>
+                @endif
+                <a href="#pricing" @click="open = false" class="btn justify-center bg-white py-3 text-base font-semibold text-night hover:bg-slate-100">{{ __('شوف الأسعار') }}</a>
+            </div>
+        </div>
+    </div>
+</div>
+@endif
+@endguest
+
 <x-whatsapp-float />
 </body>
 </html>

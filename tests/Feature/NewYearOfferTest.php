@@ -48,6 +48,15 @@ class NewYearOfferTest extends TestCase
         $this->assertNull($subscription->company->founding_discount, 'The offer is one payment, not a lifetime discount');
     }
 
+    public function test_the_landing_page_has_the_offer_reminder_popup_for_guests_only_while_the_offer_runs(): void
+    {
+        $this->travelTo(NewYearOffer::endsAt()->subDays(3));
+        $this->withSession(['locale' => 'ar'])->get('/')->assertOk()->assertSee('id="ny-popup"', false)->assertSee('ابتداءً من 74 درهم');
+
+        $this->travelTo(NewYearOffer::endsAt());
+        $this->get('/')->assertOk()->assertDontSee('id="ny-popup"', false);
+    }
+
     public function test_the_offer_ends_after_the_first_of_january(): void
     {
         $this->travelTo(NewYearOffer::endsAt());
