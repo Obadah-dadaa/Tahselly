@@ -13,7 +13,7 @@
         <span class="shrink-0 rounded-full bg-white px-3 py-1 text-sm font-bold shadow-sm ring-1 ring-amber-300 dark:bg-white/10">{{ __('باقي :count مكاناً', ['count' => \App\Support\FoundingOffer::seatsLeft()]) }}</span>
     </div>
 @elseif(\App\Support\NewYearOffer::open() && ! $company?->founding_discount && ! $company?->isDemo())
-    <div {{ $attributes->merge(['class' => 'flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-gradient-to-r from-night to-brand-900 px-5 py-4 text-white ring-1 ring-amber-400/40']) }}>
+    <div {{ $attributes->merge(['class' => 'flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-gradient-to-r bg-night px-5 py-4 text-white ring-1 ring-amber-300/60']) }}>
         <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-amber-400 text-lg font-black text-night">2027</span>
         <div class="min-w-0 flex-1">
             <p class="font-bold">{{ __('عرض رأس السنة: خصم :percent% + شهر إضافي مجاناً', ['percent' => \App\Support\NewYearOffer::PERCENT]) }}</p>

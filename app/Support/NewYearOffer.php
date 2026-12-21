@@ -6,12 +6,12 @@ use App\Models\Company;
 use Illuminate\Support\Carbon;
 
 /**
- * New Year 2027 offer: 27% off the payment plus one free extra month, for any plan and cycle,
+ * New Year 2027 offer: 25% off the payment plus one free extra month, for any plan and cycle,
  * until the end of 1 January 2027 (UAE time). Time-based, so the beta shows it without asking the live site.
  */
 class NewYearOffer
 {
-    public const PERCENT = 27;
+    public const PERCENT = 25;
 
     public const BONUS_MONTHS = 1;
 

@@ -42,7 +42,7 @@ class NewYearOfferTest extends TestCase
 
         $subscription = $this->subscribe();
 
-        $this->assertEquals(round(199 * 0.73), $subscription->amount);
+        $this->assertEquals(round(199 * 0.75), $subscription->amount);
         $this->assertSame(1, $subscription->bonus_months);
         $this->assertTrue($subscription->ends_at->between(now()->addMonths(2)->subMinute(), now()->addMonths(2)->addMinute()));
         $this->assertNull($subscription->company->founding_discount, 'The offer is one payment, not a lifetime discount');
