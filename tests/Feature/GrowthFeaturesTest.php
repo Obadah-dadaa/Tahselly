@@ -25,6 +25,8 @@ class GrowthFeaturesTest extends TestCase
     {
         parent::setUp();
         $this->seed(PlatformSeeder::class);
+        // List prices; the New Year offer has its own tests (NewYearOfferTest)
+        $this->travelTo(\App\Support\NewYearOffer::endsAt());
         config(['services.payment_sandbox' => true, 'services.stripe.secret' => null]);
     }
 

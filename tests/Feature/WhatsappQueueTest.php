@@ -144,13 +144,9 @@ class WhatsappQueueTest extends TestCase
         $this->assertSame('INV-2026.001', WhatsappCloud::clean('INV-2026.001'));
     }
 
-    public function test_no_list_without_the_whatsapp_channel_or_plan(): void
+    public function test_no_list_without_the_whatsapp_channel(): void
     {
-        [$company] = $this->setUpCompany('agency-basic', ['email']);
+        [$company] = $this->setUpCompany('freelancer', ['email']);
         $this->assertCount(0, app(ReminderService::class)->whatsappQueue($company));
-
-        [$starter, $invoice, $manager] = $this->setUpCompany('freelancer');
-        $this->assertCount(0, app(ReminderService::class)->whatsappQueue($starter));
-        $this->actingAs($manager)->get(route('reminders.whatsapp', $invoice))->assertForbidden();
     }
 }

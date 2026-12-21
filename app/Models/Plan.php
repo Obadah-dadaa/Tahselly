@@ -20,14 +20,14 @@ class Plan extends Model
      * @var array<string, string>
      */
     public const FEATURES = [
-        'whatsapp' => 'agency-basic',
+        'whatsapp' => 'freelancer',
         'custom_templates' => 'agency-basic',
-        'team_permissions' => 'services',
-        'report_exports' => 'services',
-        'owner_analytics' => 'agency-pro',
-        'flexible_schedule' => 'agency-pro',
+        'team_permissions' => 'agency-basic',
+        'owner_analytics' => 'services',
+        'flexible_schedule' => 'services',
+        'report_exports' => 'agency-pro',
+        'client_aging' => 'agency-pro',
         'bulk_import' => 'accounting',
-        'client_aging' => 'accounting',
         'activity_log' => 'accounting',
     ];
 

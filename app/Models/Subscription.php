@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * A paid (or pending) period of a company on a plan. Platform-level: not tenant-scoped.
  */
-#[Fillable(['company_id', 'plan_id', 'cycle', 'amount', 'currency', 'status', 'payment_method', 'gateway_ref', 'paid_at', 'starts_at', 'ends_at', 'notes', 'discount_percent'])]
+#[Fillable(['company_id', 'plan_id', 'cycle', 'amount', 'currency', 'status', 'payment_method', 'gateway_ref', 'paid_at', 'starts_at', 'ends_at', 'notes', 'discount_percent', 'bonus_months'])]
 class Subscription extends Model
 {
     /** @var array<string, int> */
@@ -80,7 +80,7 @@ class Subscription extends Model
             'gateway_ref' => $gatewayRef ?? $this->gateway_ref,
             'paid_at' => now(),
             'starts_at' => $start,
-            'ends_at' => $start->copy()->addMonths(self::CYCLE_MONTHS[$this->cycle])->addDays($creditDays),
+            'ends_at' => $start->copy()->addMonths(self::CYCLE_MONTHS[$this->cycle] + (int) $this->bonus_months)->addDays($creditDays),
         ])->save();
 
         $company = $this->company;
@@ -94,8 +94,8 @@ class Subscription extends Model
             'status' => 'active',
             'trial_ends_at' => null,
             'referral_credit_days' => 0,
-            // A founding discount paid once stays for every renewal
-            'founding_discount' => $company->founding_discount ?: ($this->discount_percent ?: null),
+            // A founding discount paid once stays for every renewal; a New Year offer payment (bonus months) is one-off
+            'founding_discount' => $company->founding_discount ?: ($this->discount_percent && ! $this->bonus_months ? $this->discount_percent : null),
         ])->save();
         $company->users()->update(['is_active' => true]);
 

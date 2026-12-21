@@ -81,7 +81,11 @@ class FoundingOffer
             return (int) $company->founding_discount;
         }
 
-        return self::open() && ! $company?->isDemo() ? self::percent() : 0;
+        if (self::open() && ! $company?->isDemo()) {
+            return self::percent();
+        }
+
+        return NewYearOffer::appliesTo($company) ? NewYearOffer::PERCENT : 0;
     }
 
     public static function price(Plan $plan, string $cycle, int $discount): float

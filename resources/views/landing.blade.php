@@ -75,6 +75,11 @@
                     <span class="rounded-full bg-amber-400 px-2 py-0.5 text-xs font-bold text-night">-{{ \App\Support\FoundingOffer::percent() }}%</span>
                     {{ __('خصم المؤسسين مدى الحياة · باقي :count مكاناً', ['count' => \App\Support\FoundingOffer::seatsLeft()]) }}
                 </a>
+            @elseif(\App\Support\NewYearOffer::open())
+                <a href="#@beta{{ 'interest' }}@else{{ 'pricing' }}@endbeta" class="mb-4 flex w-fit items-center gap-2 rounded-full bg-amber-400/15 px-3 py-1 text-sm font-semibold text-amber-200 ring-1 ring-amber-400/40 hover:bg-amber-400/25">
+                    <span class="rounded-full bg-amber-400 px-2 py-0.5 text-xs font-bold text-night">-{{ \App\Support\NewYearOffer::PERCENT }}%</span>
+                    {{ __('عرض رأس السنة: خصم + شهر مجاناً · حتى 1 يناير') }}
+                </a>
             @endif
             <span class="inline-flex rounded-full bg-brand-500/15 px-3 py-1 text-sm text-brand-200 ring-1 ring-brand-500/30">{{ __('لوكالات التسويق · شركات الخدمات · المستقلين · مكاتب المحاسبة') }}</span>
             <h1 class="mt-6 text-4xl font-bold leading-[1.25] sm:text-5xl">{{ __('فواتيرك غير المدفوعة') }}<br><span class="text-brand-400">{{ __('تُتابَع تلقائياً.') }}</span></h1>
@@ -317,7 +322,7 @@
                 </div>
                 <p class="mt-1"><span class="num text-4xl font-bold" x-text="fmt(perMonth(plan))"></span> <span class="text-sm" :class="plan.featured ? 'text-slate-400' : 'text-slate-500'">{{ __('درهم / شهرياً') }}</span></p>
                 <p class="mt-1 text-xs" :class="plan.featured ? 'text-slate-400' : 'text-slate-500'" x-text="billed[cycle].replace(':amount', fmt(plan.totals[cycle]))"></p>
-                <p x-show="founding" class="mt-2 w-fit rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">{{ __('سعر المؤسسين — مدى الحياة') }}</p>
+                @if($founding)<p class="mt-2 w-fit rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">{{ \App\Support\FoundingOffer::open() ? __('سعر المؤسسين — مدى الحياة') : __('عرض رأس السنة + شهر مجاناً') }}</p>@endif
 
                 <a :href="`{{ url('/subscribe') }}/${plan.code}?cycle=${cycle}`" class="mt-6 w-full" :class="plan.featured ? 'btn-primary bg-brand-500' : 'btn-secondary'">{{ __('اشترك الآن') }}</a>
 

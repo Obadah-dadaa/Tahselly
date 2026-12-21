@@ -20,6 +20,8 @@ class SubscriptionFlowTest extends TestCase
     {
         parent::setUp();
         $this->seed(PlatformSeeder::class);
+        // List prices; the New Year offer has its own tests (NewYearOfferTest)
+        $this->travelTo(\App\Support\NewYearOffer::endsAt());
         // List prices here; the founding discount has its own tests (GrowthFeaturesTest)
         SystemSetting::query()->where('key', 'founding_offer_enabled')->update(['value' => '0']);
         SystemSetting::flush();

@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Notifications\AccountNotice;
 use App\Services\PaymentGateway;
 use App\Support\FoundingOffer;
+use App\Support\NewYearOffer;
 use App\Support\Phone;
 use App\Support\Referral;
 use Illuminate\Http\JsonResponse;
@@ -151,6 +152,7 @@ class SubscribeController extends Controller
                 'cycle' => $data['cycle'],
                 'amount' => FoundingOffer::price($plan, $data['cycle'], $discount),
                 'discount_percent' => $discount,
+                'bonus_months' => NewYearOffer::appliesTo($company) ? NewYearOffer::BONUS_MONTHS : 0,
                 'currency' => 'AED',
                 'status' => 'pending',
                 'payment_method' => $data['payment_method'],

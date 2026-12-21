@@ -48,12 +48,13 @@ class PlanFeaturesTest extends TestCase
     {
         $plans = Plan::query()->ordered()->get()->keyBy('code');
 
-        $this->assertFalse($plans['freelancer']->includes('whatsapp'));
-        $this->assertTrue($plans['agency-basic']->includes('whatsapp'));
-        $this->assertFalse($plans['agency-basic']->includes('report_exports'));
-        $this->assertTrue($plans['services']->includes('report_exports'));
-        $this->assertFalse($plans['services']->includes('owner_analytics'));
-        $this->assertTrue($plans['agency-pro']->includes('owner_analytics'));
+        $this->assertTrue($plans['freelancer']->includes('whatsapp'), 'WhatsApp is in every plan');
+        $this->assertFalse($plans['freelancer']->includes('team_permissions'));
+        $this->assertTrue($plans['agency-basic']->includes('team_permissions'));
+        $this->assertFalse($plans['agency-basic']->includes('owner_analytics'));
+        $this->assertTrue($plans['services']->includes('owner_analytics'));
+        $this->assertFalse($plans['services']->includes('report_exports'));
+        $this->assertTrue($plans['agency-pro']->includes('report_exports'));
         $this->assertFalse($plans['agency-pro']->includes('activity_log'));
         $this->assertTrue($plans['accounting']->includes('activity_log'));
         $this->assertTrue($plans['freelancer']->includes('excel_import'), 'Ungated features belong to every plan');
@@ -65,19 +66,15 @@ class PlanFeaturesTest extends TestCase
         $owner = $this->user($company);
         $invoice = $this->invoiceFor($company);
 
-        $this->actingAs($owner)->get(route('invoices.whatsapp', $invoice))->assertForbidden()->assertSee(__('ترقية الباقة'));
-        $this->actingAs($owner)->get(route('reports.aging.export'))->assertForbidden();
+        $this->actingAs($owner)->get(route('reports.aging.export'))->assertForbidden()->assertSee(__('ترقية الباقة'));
         $this->actingAs($owner)->get(route('owner.dashboard'))->assertForbidden();
         $this->actingAs($owner)->get(route('owner.activity'))->assertForbidden();
         $this->actingAs($owner)->get(route('home'))->assertRedirect(route('dashboard'));
 
-        $this->actingAs($owner)->post(route('reminders.store'), [
-            'invoices' => [$invoice->id], 'channel' => 'whatsapp', 'body' => 'Hi', 'when' => 'now',
-        ])->assertSessionHas('error');
-        $this->assertSame(0, $invoice->reminders()->count());
+        $this->actingAs($owner)->get(route('invoices.whatsapp', $invoice))->assertRedirect();
     }
 
-    public function test_reminder_settings_keep_standard_schedule_and_drop_whatsapp_without_the_features(): void
+    public function test_reminder_settings_keep_standard_schedule_without_the_feature(): void
     {
         $company = $this->company('freelancer');
 
@@ -89,7 +86,7 @@ class PlanFeaturesTest extends TestCase
         $settings = $company->fresh()->reminderSettings();
         $this->assertSame(Company::DEFAULT_REMINDER_SETTINGS['before_days'], $settings['before_days']);
         $this->assertSame(Company::DEFAULT_REMINDER_SETTINGS['after_days'], $settings['after_days']);
-        $this->assertSame(['email'], $settings['channels']);
+        $this->assertSame(['email', 'whatsapp'], $settings['channels'], 'WhatsApp is in every plan');
     }
 
     public function test_professional_plan_can_change_schedule_and_use_whatsapp(): void
@@ -117,11 +114,12 @@ class PlanFeaturesTest extends TestCase
 
         $this->actingAs($owner)->get(route('invoices.whatsapp', $this->invoiceFor($company)))->assertRedirect();
         $this->actingAs($owner)->get(route('owner.activity'))->assertOk();
-        $this->assertSame('trial', $company->featureState('whatsapp'));
-        $this->assertSame('included', $this->company('agency-basic', 'trial')->featureState('whatsapp'));
+        $this->assertSame('included', $company->featureState('whatsapp'));
+        $this->assertSame('trial', $company->featureState('owner_analytics'));
+        $this->assertSame('included', $this->company('services', 'trial')->featureState('owner_analytics'));
 
         $this->actingAs($owner)->withSession(['locale' => 'ar'])->get(route('owner.dashboard'))->assertOk()
-            ->assertSee('من باقة الاحترافية');
+            ->assertSee('من باقة الأعمال');
     }
 
     public function test_open_invoice_limit_blocks_new_invoices(): void
@@ -153,9 +151,9 @@ class PlanFeaturesTest extends TestCase
         $this->assertSame(0, Invoice::query()->where('company_id', $company->id)->count());
     }
 
-    public function test_per_client_aging_is_locked_below_enterprise(): void
+    public function test_per_client_aging_is_locked_below_professional(): void
     {
-        $company = $this->company('agency-pro');
+        $company = $this->company('services');
         $client = Client::factory()->create(['company_id' => $company->id]);
 
         $this->actingAs($this->user($company, Role::Manager))->withSession(['locale' => 'ar'])->get(route('clients.show', $client))

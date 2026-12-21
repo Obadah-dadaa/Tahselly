@@ -21,6 +21,8 @@ class StripePaymentTest extends TestCase
     {
         parent::setUp();
         $this->seed(PlatformSeeder::class);
+        // List prices; the New Year offer has its own tests (NewYearOfferTest)
+        $this->travelTo(\App\Support\NewYearOffer::endsAt());
         // List prices here; the founding discount has its own tests (GrowthFeaturesTest)
         SystemSetting::query()->where('key', 'founding_offer_enabled')->update(['value' => '0']);
         SystemSetting::flush();
@@ -85,7 +87,7 @@ class StripePaymentTest extends TestCase
 
         $this->assertSame('cs_test_123', $subscription->gateway_ref);
         Http::assertSent(fn (HttpRequest $request) => $request->url() === 'https://api.stripe.com/v1/checkout/sessions'
-            && $request['line_items'][0]['price_data']['unit_amount'] === 199000
+            && $request['line_items'][0]['price_data']['unit_amount'] === 279000
             && $request['line_items'][0]['price_data']['currency'] === 'aed'
             && (string) $request['client_reference_id'] === (string) $subscription->id);
     }

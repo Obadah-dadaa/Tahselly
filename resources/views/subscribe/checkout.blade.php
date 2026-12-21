@@ -79,7 +79,7 @@
                     <p class="num mt-4 text-4xl font-bold"><span x-text="Number(prices[cycle]).toLocaleString('en-US')"></span> <span class="text-base font-medium text-slate-400">AED</span></p>
                     <p class="text-sm text-slate-400" x-text="{ monthly: @js(__('لكل شهر')), quarterly: @js(__('لكل 3 أشهر')), yearly: @js(__('لكل سنة')) }[cycle]"></p>
                     @if($discount)
-                        <p class="mt-4 rounded-xl bg-emerald-400/15 px-3 py-2 text-sm font-semibold text-emerald-300 ring-1 ring-emerald-400/30">{{ __('خصم المؤسسين :percent% — يبقى معك في كل تجديد.', ['percent' => $discount]) }}</p>
+                        <p class="mt-4 rounded-xl bg-emerald-400/15 px-3 py-2 text-sm font-semibold text-emerald-300 ring-1 ring-emerald-400/30">{{ \App\Support\NewYearOffer::appliesTo(auth()->user()?->company) ? __('عرض رأس السنة: خصم :percent% على هذه الدفعة + شهر إضافي مجاناً فوق مدة اشتراكك.', ['percent' => $discount]) : __('خصم المؤسسين :percent% — يبقى معك في كل تجديد.', ['percent' => $discount]) }}</p>
                     @endif
                 </div>
                 <ul class="space-y-2.5 p-6 text-sm">

@@ -16,28 +16,29 @@ class PlatformSeeder extends Seeder
     {
         // Plans per customer segment; yearly = 10 months (2 months free), quarterly gets 5% off
         $plans = [
-            // Ordered cheapest to most expensive; each plan lists only what it adds over the one before
-            ['freelancer', 'freelancer', 'الانطلاقة', 'Starter', 99, 1, 1, 200, false,
-                ['استيراد الفواتير من Excel', 'تذكيرات بريد آلية', 'تقرير أعمار الديون'],
-                ['Excel invoice import', 'Automatic email reminders', 'Aging report']],
-            ['agency-basic', 'agency', 'النمو', 'Growth', 149, 2, 3, 1000, false,
-                ['تذكيرات واتساب', 'قوالب رسائل مخصصة'],
-                ['WhatsApp reminders', 'Custom message templates']],
-            ['services', 'services', 'الأعمال', 'Business', 179, 3, 5, 3000, false,
-                ['إدارة الفريق والصلاحيات', 'تصدير التقارير إلى Excel'],
-                ['Team & permissions', 'Report exports to Excel']],
-            ['agency-pro', 'agency', 'الاحترافية', 'Professional', 199, 4, 10, 5000, true,
-                ['لوحة المالك والتحليلات', 'جدول تذكيرات مرن', 'أولوية في الدعم'],
-                ['Owner dashboard & analytics', 'Flexible reminder schedule', 'Priority support']],
-            ['accounting', 'accounting', 'المؤسسات', 'Enterprise', 299, 5, 15, 10000, false,
-                ['استيراد دفعات كبيرة من Excel', 'تقارير أعمار ديون لكل عميل', 'سجل نشاط كامل'],
-                ['Bulk Excel imports', 'Per-client aging reports', 'Full activity log']],
+            // Ordered cheapest to most expensive; each plan lists only what it adds over the one before.
+            // WhatsApp is in every plan: in the UAE it is how invoices actually get chased.
+            ['freelancer', 'freelancer', 'الانطلاقة', 'Starter', 99, 1, 1, 300, false, true,
+                ['استيراد الفواتير من Excel', 'تذكيرات بريد آلية', 'تذكيرات واتساب', 'تقرير أعمار الديون'],
+                ['Excel invoice import', 'Automatic email reminders', 'WhatsApp reminders', 'Aging report']],
+            ['agency-basic', 'agency', 'النمو', 'Growth', 149, 2, 3, 1000, false, true,
+                ['قوالب رسائل مخصصة', 'إدارة الفريق والصلاحيات'],
+                ['Custom message templates', 'Team & permissions']],
+            ['services', 'services', 'الأعمال', 'Business', 199, 3, 5, 3000, true, true,
+                ['لوحة المالك والتحليلات', 'جدول تذكيرات مرن'],
+                ['Owner dashboard & analytics', 'Flexible reminder schedule']],
+            ['agency-pro', 'agency', 'الاحترافية', 'Professional', 279, 4, 10, 6000, false, true,
+                ['تصدير التقارير إلى Excel', 'تقارير أعمار ديون لكل عميل', 'أولوية في الدعم'],
+                ['Report exports to Excel', 'Per-client aging reports', 'Priority support']],
+            ['accounting', 'accounting', 'المؤسسات', 'Enterprise', 399, 5, 20, 15000, false, true,
+                ['استيراد دفعات كبيرة من Excel', 'سجل نشاط كامل'],
+                ['Bulk Excel imports', 'Full activity log']],
         ];
-        foreach ($plans as [$code, $category, $name, $nameEn, $price, $sort, $users, $invoices, $featured, $features, $featuresEn]) {
+        foreach ($plans as [$code, $category, $name, $nameEn, $price, $sort, $users, $invoices, $featured, $active, $features, $featuresEn]) {
             Plan::updateOrCreate(['code' => $code], [
                 'category' => $category, 'name' => $name, 'name_en' => $nameEn,
                 'price' => $price, 'price_yearly' => $price * 10, 'max_users' => $users, 'max_invoices' => $invoices,
-                'features' => $features, 'features_en' => $featuresEn, 'is_featured' => $featured, 'sort' => $sort,
+                'features' => $features, 'features_en' => $featuresEn, 'is_featured' => $featured, 'is_active' => $active, 'sort' => $sort,
             ]);
         }
 

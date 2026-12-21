@@ -35,7 +35,7 @@ Route::get('/robots.txt', function () {
         ? 'User-agent: *
 Disallow: /
 '
-        : collect(config('tahselly.ai_training_bots'))->map(fn ($bot) => "User-agent: {$bot}
+        : collect(config('tahselly.blocked_bots'))->map(fn ($bot) => "User-agent: {$bot}
 Disallow: /
 ")->implode('
 ').'

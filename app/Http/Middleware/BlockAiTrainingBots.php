@@ -7,8 +7,9 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Turns away crawlers that harvest pages for AI training (robots.txt asks them first;
- * this stops the ones that don't listen). robots.txt itself stays readable.
+ * Turns away AI bots, scrapers and scanners listed in tahselly.blocked_bots (robots.txt asks
+ * them first; this stops the ones that don't listen), and requests with no User-Agent at all.
+ * robots.txt itself stays readable.
  */
 class BlockAiTrainingBots
 {
@@ -16,8 +17,9 @@ class BlockAiTrainingBots
     {
         $agent = strtolower((string) $request->userAgent());
 
-        if ($agent !== '' && ! $request->is('robots.txt')) {
-            foreach (config('tahselly.ai_training_bots', []) as $bot) {
+        if (! $request->is('robots.txt')) {
+            abort_if($agent === '', 403);
+            foreach (config('tahselly.blocked_bots', []) as $bot) {
                 if (str_contains($agent, strtolower($bot))) {
                     abort(403);
                 }
