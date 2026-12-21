@@ -30,7 +30,7 @@ class PlatformSeeder extends Seeder
             ['agency-pro', 'agency', 'الاحترافية', 'Professional', 279, 4, 10, 6000, false, true,
                 ['تصدير التقارير إلى Excel', 'تقارير أعمار ديون لكل عميل', 'أولوية في الدعم'],
                 ['Report exports to Excel', 'Per-client aging reports', 'Priority support']],
-            ['accounting', 'accounting', 'المؤسسات', 'Enterprise', 399, 5, 20, 15000, false, true,
+            ['accounting', 'accounting', 'المؤسسات', 'Enterprise', 299, 5, 20, 15000, false, true,
                 ['استيراد دفعات كبيرة من Excel', 'سجل نشاط كامل'],
                 ['Bulk Excel imports', 'Full activity log']],
         ];
