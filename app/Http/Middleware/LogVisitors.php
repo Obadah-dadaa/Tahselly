@@ -9,8 +9,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
 /**
- * shortcut: one-week log of every request that reaches Laravel (any path, method or status) to identify
- * the unlabelled night-time traffic; stops by itself on 2026-11-30, then delete this class and its line in bootstrap/app.php
+ * shortcut: log of every request that reaches Laravel (any path, method or status) to see where New Year offer
+ * visitors come from; stops by itself after 2 January 2027, then delete this class and its line in bootstrap/app.php
  */
 class LogVisitors
 {
@@ -18,7 +18,7 @@ class LogVisitors
     {
         $response = $next($request);
 
-        if (today()->lt('2026-11-30')) {
+        if (today()->lt('2027-01-03')) {
             try {
                 $referrer = parse_url((string) $request->headers->get('referer'), PHP_URL_HOST);
                 Log::build(['driver' => 'daily', 'path' => storage_path('logs/visitors.log'), 'days' => 10])->info('visit', [

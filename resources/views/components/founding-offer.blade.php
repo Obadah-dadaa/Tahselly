@@ -19,6 +19,11 @@
             <p class="font-bold">{{ __('عرض رأس السنة: خصم :percent% + شهر إضافي مجاناً', ['percent' => \App\Support\NewYearOffer::PERCENT]) }}</p>
             <p class="text-sm text-slate-300">{{ __('على كل الباقات، شهري أو ربع سنوي أو سنوي. يُطبَّق تلقائياً عند الدفع حتى نهاية 1 يناير 2027.') }}</p>
         </div>
-        <span class="shrink-0 rounded-full bg-amber-400 px-3 py-1 text-sm font-bold text-night">{{ __('ينتهي خلال :days يوم', ['days' => \App\Support\NewYearOffer::daysLeft()]) }}</span>
+        {{-- Live countdown; the server-rendered day count shows until Alpine starts --}}
+        <span class="shrink-0 rounded-full bg-amber-400 px-3 py-1 text-sm font-bold text-night tabular-nums"
+              x-data="{ end: {{ \App\Support\NewYearOffer::endsAt()->getTimestamp() * 1000 }}, now: Date.now(),
+                        get s() { return Math.max(0, Math.floor((this.end - this.now) / 1000)) },
+                        get hms() { const p = n => String(n).padStart(2, '0'); return p(Math.floor(this.s % 86400 / 3600)) + ':' + p(Math.floor(this.s % 3600 / 60)) + ':' + p(this.s % 60) } }"
+              x-init="setInterval(() => now = Date.now(), 1000)">{!! __('ينتهي خلال :days يوم', ['days' => '<span x-text="Math.floor(s / 86400)">'.\App\Support\NewYearOffer::daysLeft().'</span>']) !!} <span dir="ltr" x-text="hms"></span></span>
     </div>
 @endif
