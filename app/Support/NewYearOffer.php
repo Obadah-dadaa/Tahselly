@@ -7,7 +7,7 @@ use Illuminate\Support\Carbon;
 
 /**
  * New Year 2027 offer: 25% off the payment plus one free extra month, for any plan and cycle,
- * until the end of 1 January 2027 (UAE time). Time-based, so the beta shows it without asking the live site.
+ * until the end of 31 December 2026 (UAE time). Time-based, so the beta shows it without asking the live site.
  */
 class NewYearOffer
 {
@@ -15,7 +15,7 @@ class NewYearOffer
 
     public const BONUS_MONTHS = 1;
 
-    public const ENDS = '2027-01-02 00:00:00';
+    public const ENDS = '2027-01-01 00:00:00';
 
     public static function endsAt(): Carbon
     {

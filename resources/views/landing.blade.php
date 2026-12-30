@@ -78,7 +78,7 @@
             @elseif(\App\Support\NewYearOffer::open())
                 <a href="#@beta{{ 'interest' }}@else{{ 'pricing' }}@endbeta" class="mb-4 flex w-fit items-center gap-2 rounded-full bg-amber-400/15 px-3 py-1 text-sm font-semibold text-amber-200 ring-1 ring-amber-400/40 hover:bg-amber-400/25">
                     <span class="rounded-full bg-amber-400 px-2 py-0.5 text-xs font-bold text-night">-{{ \App\Support\NewYearOffer::PERCENT }}%</span>
-                    {{ __('عرض رأس السنة: خصم + شهر مجاناً · حتى 1 يناير') }}
+                    {{ __('عرض رأس السنة: خصم + شهر مجاناً · حتى 31 ديسمبر') }}
                 </a>
             @endif
             <span class="inline-flex rounded-full bg-brand-500/15 px-3 py-1 text-sm text-brand-200 ring-1 ring-brand-500/30">{{ __('لوكالات التسويق · شركات الخدمات · المستقلين · مكاتب المحاسبة') }}</span>
@@ -363,7 +363,7 @@
             <span class="mx-auto grid size-14 place-items-center rounded-2xl bg-amber-400 text-lg font-black text-night">2027</span>
             <p class="mt-5 text-sm font-semibold text-amber-200">{{ __('قبل ما تطلع…') }}</p>
             <h2 id="ny-popup-title" class="mt-2 text-2xl font-bold">{{ __('عرض رأس السنة: خصم :percent% + شهر إضافي مجاناً', ['percent' => \App\Support\NewYearOffer::PERCENT]) }}</h2>
-            <p class="mt-3 text-slate-300">{{ __('على كل الباقات، ابتداءً من :price درهم شهرياً. ينتهي 1 يناير 2027.', ['price' => (int) round($plans->min('price') * (100 - \App\Support\NewYearOffer::PERCENT) / 100)]) }}</p>
+            <p class="mt-3 text-slate-300">{{ __('على كل الباقات، ابتداءً من :price درهم شهرياً. ينتهي 31 ديسمبر 2026.', ['price' => (int) round($plans->min('price') * (100 - \App\Support\NewYearOffer::PERCENT) / 100)]) }}</p>
             <div class="mt-6 grid gap-3">
                 @if($trialOn)
                     <a href="{{ route('trial.create') }}" class="btn-primary justify-center bg-brand-500 py-3 text-base hover:bg-brand-600">{{ __('جرّب مجاناً :days يوماً', ['days' => $trialDays]) }}</a>

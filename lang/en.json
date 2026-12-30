@@ -1227,12 +1227,12 @@
     "بريد العميل": "Customer email",
     "هاتف العميل": "Customer phone",
     "عرض رأس السنة: خصم :percent% + شهر إضافي مجاناً": "New Year offer: :percent% off + an extra month free",
-    "على كل الباقات، شهري أو ربع سنوي أو سنوي. يُطبَّق تلقائياً عند الدفع حتى نهاية 1 يناير 2027.": "On every plan, monthly, quarterly or yearly. Applied automatically at checkout until the end of 1 January 2027.",
+    "على كل الباقات، شهري أو ربع سنوي أو سنوي. يُطبَّق تلقائياً عند الدفع حتى نهاية 31 ديسمبر 2026.": "On every plan, monthly, quarterly or yearly. Applied automatically at checkout until the end of 31 December 2026.",
     "ينتهي خلال :days يوم": "Ends in :days days",
-    "عرض رأس السنة: خصم + شهر مجاناً · حتى 1 يناير": "New Year offer: discount + a free month · until 1 January",
+    "عرض رأس السنة: خصم + شهر مجاناً · حتى 31 ديسمبر": "New Year offer: discount + a free month · until 31 December",
     "عرض رأس السنة + شهر مجاناً": "New Year price + a free month",
     "عرض رأس السنة: خصم :percent% على هذه الدفعة + شهر إضافي مجاناً فوق مدة اشتراكك.": "New Year offer: :percent% off this payment + an extra month free on top of your subscription.",
     "قبل ما تطلع…": "Before you go…",
-    "على كل الباقات، ابتداءً من :price درهم شهرياً. ينتهي 1 يناير 2027.": "On every plan, from :price AED a month. Ends 1 January 2027.",
+    "على كل الباقات، ابتداءً من :price درهم شهرياً. ينتهي 31 ديسمبر 2026.": "On every plan, from :price AED a month. Ends 31 December 2026.",
     "شوف الأسعار": "See prices"
 }

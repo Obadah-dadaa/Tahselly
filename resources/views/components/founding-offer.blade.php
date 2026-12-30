@@ -17,7 +17,7 @@
         <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-amber-400 text-lg font-black text-night">2027</span>
         <div class="min-w-0 flex-1">
             <p class="font-bold">{{ __('عرض رأس السنة: خصم :percent% + شهر إضافي مجاناً', ['percent' => \App\Support\NewYearOffer::PERCENT]) }}</p>
-            <p class="text-sm text-slate-300">{{ __('على كل الباقات، شهري أو ربع سنوي أو سنوي. يُطبَّق تلقائياً عند الدفع حتى نهاية 1 يناير 2027.') }}</p>
+            <p class="text-sm text-slate-300">{{ __('على كل الباقات، شهري أو ربع سنوي أو سنوي. يُطبَّق تلقائياً عند الدفع حتى نهاية 31 ديسمبر 2026.') }}</p>
         </div>
         {{-- Live countdown; the server-rendered day count shows until Alpine starts --}}
         <span class="shrink-0 rounded-full bg-amber-400 px-3 py-1 text-sm font-bold text-night tabular-nums"
