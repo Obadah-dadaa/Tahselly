@@ -45,7 +45,7 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <x-google-tag />
-</head>
+<style>:focus-visible{outline:3px solid #2dd4bf;outline-offset:2px}</style></head>
 <body class="bg-surface font-sans text-slate-800 antialiased" x-data="{ player: null }" @keydown.escape.window="player = null">
 <header class="absolute inset-x-0 top-0 z-10">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5">
@@ -132,7 +132,7 @@
 <section id="video" class="relative -mt-16 px-6">
     <div class="mx-auto max-w-5xl">
         <button @click="player = 'promo'" class="group relative block w-full overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-20px_rgba(2,6,23,.45)] ring-1 ring-black/5">
-            <img src="{{ $fresh($poster) }}" alt="{{ __('فيديو تعريفي') }}" class="aspect-video w-full object-cover transition duration-700 group-hover:scale-[1.03]">
+            <img loading="lazy" decoding="async" src="{{ $fresh($poster) }}" alt="{{ __('فيديو تعريفي') }}" class="aspect-video w-full object-cover transition duration-700 group-hover:scale-[1.03]">
             <span class="absolute inset-0 bg-gradient-to-t from-night/80 via-night/10 to-transparent"></span>
             <span class="absolute inset-0 grid place-items-center">
                 <span class="relative grid size-24 place-items-center rounded-full bg-white/95 text-brand-700 shadow-2xl transition group-hover:scale-110">
@@ -156,11 +156,11 @@
     <div class="relative w-full max-w-5xl">
         <button @click="player = null" class="absolute -top-12 end-0 grid size-10 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="{{ __('إغلاق') }}">✕</button>
         <template x-if="player === 'promo'">
-            <video src="{{ $fresh($video) }}" controls autoplay playsinline class="aspect-video w-full rounded-2xl bg-black shadow-2xl"></video>
+            <video preload="metadata" src="{{ $fresh($video) }}" controls autoplay playsinline class="aspect-video w-full rounded-2xl bg-black shadow-2xl"></video>
         </template>
         @if($tutorial)
             <template x-if="player === 'tutorial'">
-                <video src="{{ $fresh($tutorial) }}" controls autoplay playsinline class="aspect-video w-full rounded-2xl bg-black shadow-2xl"></video>
+                <video preload="metadata" src="{{ $fresh($tutorial) }}" controls autoplay playsinline class="aspect-video w-full rounded-2xl bg-black shadow-2xl"></video>
             </template>
         @endif
     </div>
@@ -332,7 +332,7 @@
                     <template x-for="f in plan.features">
                         <li class="flex items-start gap-2" :class="f.on ? '' : 'opacity-40'">
                             <span x-show="f.on" class="shrink-0"><x-icon name="check" class="mt-0.5 size-4 text-brand-500" /></span>
-                            <span x-show="!f.on" class="mt-0.5 grid size-4 shrink-0 place-items-center text-xs">✕</span>
+                            <span x-show="!f.on" class="mt-0.5 grid size-4 shrink-0 place-items-center text-xs">✕</span><span x-show="!f.on" class="sr-only">{{ app()->getLocale()==="ar" ? "غير مشمول: " : "Not included: " }}</span><span x-show="f.on" class="sr-only">{{ app()->getLocale()==="ar" ? "مشمول: " : "Included: " }}</span>
                             <span :class="f.on ? '' : 'line-through'" x-text="f.text"></span>
                         </li>
                     </template>
