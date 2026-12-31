@@ -215,3 +215,15 @@ Route::middleware(['staff:developer'])->prefix('developer')->name('developer.')-
     Route::patch('companies/{company}/toggle', [Developer\AccountController::class, 'toggleCompany'])->name('companies.toggle');
     Route::delete('companies/{company}', [Developer\AccountController::class, 'destroyCompany'])->name('companies.destroy');
 });
+
+// Language URLs (/ar/..., /en/...): every public page is counted like its plain twin
+Route::prefix('{locale}')->whereIn('locale', ['ar', 'en'])->middleware('track')->group(function () {
+    Route::get('/', fn () => view('landing'))->name('locale.home');
+    Route::get('/blog', [BlogController::class, 'index'])->name('locale.blog');
+    Route::get('/blog/{slug}', fn () => app(\App\Http\Controllers\BlogController::class)->show(request()->segment(3)))->name('locale.blog.show');
+    Route::get('/contact', [ContactController::class, 'show'])->name('locale.contact');
+    Route::get('/terms', fn () => view('legal.terms'))->name('locale.terms');
+    Route::get('/privacy', fn () => view('legal.privacy'))->name('locale.privacy');
+    Route::get('/tools/payment-reminder', fn () => view('tools.payment-reminder'))->name('locale.tools.payment-reminder');
+    Route::get('/start', fn () => redirect('/start?lang=' . request()->segment(1)))->name('locale.start');
+});

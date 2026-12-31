@@ -32,6 +32,14 @@ class SiteVisitsTest extends TestCase
         $this->assertSame(0, DB::table('site_visits')->where('visitor', 'like', '%10.0.0.9%')->count());
     }
 
+    public function test_visits_to_the_language_urls_are_counted(): void
+    {
+        $this->withHeaders(['User-Agent' => 'Mozilla/5.0 Chrome/130'])->get('/ar')->assertOk();
+        $this->withServerVariables(['REMOTE_ADDR' => '10.0.0.7'])->withHeaders(['User-Agent' => 'Mozilla/5.0 Chrome/130'])->get('/en/contact')->assertOk();
+
+        $this->assertSame(['/ar', '/en/contact'], DB::table('site_visits')->orderBy('id')->pluck('path')->all());
+    }
+
     public function test_bots_and_signed_in_users_are_not_counted(): void
     {
         $this->withHeaders(['User-Agent' => 'Googlebot/2.1'])->get('/');
