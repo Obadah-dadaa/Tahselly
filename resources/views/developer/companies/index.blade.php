@@ -15,7 +15,7 @@
                     @foreach($companies as $c)
                         <tr>
                             <td><a href="{{ route('developer.companies.show', $c) }}" class="font-semibold hover:text-brand-700">{{ $c->name }}</a><p class="text-xs text-slate-400">{{ $c->created_at->format('Y-m-d') }}</p></td>
-                            <td>{{ $c->plan?->localizedName() }} <span class="num text-xs text-slate-400">{{ (int) $c->plan?->price }}</span></td>
+                            <td>@if($c->plan){{ $c->plan->localizedName() }}@else{{ app()->getLocale() === 'ar' ? 'تجريبي' : 'Trial' }}@endif <span class="num text-xs text-slate-400">@if($c->plan){{ (int) $c->plan->price }}@endif</span></td>
                             <td class="num">{{ $c->clients_count }}</td>
                             <td class="num">{{ $c->invoices_count }}</td>
                             <td><x-status :value="$c->status" /></td>
@@ -30,7 +30,7 @@
             <div class="p-4">{{ $companies->links() }}</div>
         </div>
 
-        <form method="POST" action="{{ route('developer.companies.store') }}" class="card h-fit space-y-4 p-5">
+        <form method="POST" action="{{ route('developer.companies.store') }}" autocomplete="off" class="card h-fit space-y-4 p-5">
             @csrf
             <h2 class="font-semibold text-ink">{{ __('إضافة شركة (عميل جديد)') }}</h2>
             <div><label class="label">{{ __('اسم الشركة') }}</label><input name="name" required class="input"></div>
@@ -38,8 +38,8 @@
             <div><label class="label">{{ __('أيام التجربة') }}</label><input type="number" name="trial_days" value="{{ \App\Models\SystemSetting::get('default_trial_days', 30) }}" class="input num"></div>
             <hr class="border-slate-100">
             <div><label class="label">{{ __('اسم المالك') }}</label><input name="owner_name" required class="input"></div>
-            <div><label class="label">{{ __('بريد المالك') }}</label><input type="email" name="owner_email" required class="input" dir="ltr"></div>
-            <div><label class="label">{{ __('كلمة مرور مؤقتة') }}</label><input type="password" name="owner_password" required minlength="8" class="input" dir="ltr"></div>
+            <div><label class="label">{{ __('بريد المالك') }}</label><input type="email" name="owner_email" autocomplete="off" required class="input" dir="ltr"></div>
+            <div><label class="label">{{ __('كلمة مرور مؤقتة') }}</label><input type="password" name="owner_password" autocomplete="new-password" required minlength="8" class="input" dir="ltr"></div>
             <button class="btn-primary w-full">{{ __('إنشاء الشركة') }}</button>
         </form>
     </div>

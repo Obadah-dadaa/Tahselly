@@ -4,7 +4,7 @@
             <a href="{{ route('developer.tools') }}" class="btn-secondary"><x-icon name="terminal" class="size-4" /> {{ __('أدوات الصيانة') }}</a>
             <a href="{{ route('developer.companies.index') }}" class="btn-primary"><x-icon name="plus" class="size-4" /> {{ __('شركة جديدة') }}</a>
         </x-slot:actions>
-    </x-page-header>
+    </x-page-header>@if(session("staff_notice"))<div role="status" class="mb-4 rounded-xl border border-teal-500/40 bg-teal-500/10 px-4 py-3 text-sm font-medium">{{ session("staff_notice") }}</div>@endif
 
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <x-kpi :label="__('الإيراد الشهري MRR')" :value="number_format($stats['mrr'], 0)" suffix="AED" icon="cash" :hint="'ARR: '.number_format($stats['arr'], 0).' AED'" />

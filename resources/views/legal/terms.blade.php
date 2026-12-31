@@ -26,8 +26,8 @@
             'We may limit trials to one per business and may refuse or end a trial that is being misused.',
         ]],
         ['Plans, prices and payment', [
-            'Prices are shown in UAE dirhams (AED) on our pricing page for monthly, quarterly and yearly periods. Value added tax (VAT) is added where it applies.',
-            'You can pay by card through our payment processor Stripe, or by bank transfer. A subscription period starts once payment is confirmed. We do not store your card details.',
+            'Prices are shown in UAE dirhams (AED) on our pricing page for monthly, quarterly and yearly periods. No value added tax (VAT) is charged.',
+            'Payment is by bank transfer to the account details we provide. Please use the payment reference we give you so we can match your payment. A subscription period starts once payment is received and confirmed. Prices are in UAE dirhams (AED) as shown, and no VAT is charged. Bank charges, if any, are borne by you.',
             'Subscriptions do not renew automatically. Before your period ends you can renew or change plan from the billing page. When a period ends without renewal, access stops until you pay again.',
             'We may change prices for future periods with at least 30 days’ notice. Changes never affect a period you have already paid for.',
         ]],
@@ -91,8 +91,8 @@
             'يحق لنا قصر التجربة على مرة واحدة لكل منشأة، ورفض أي تجربة أو إنهاؤها عند إساءة استخدامها.',
         ]],
         ['الباقات والأسعار والدفع', [
-            'تُعرض الأسعار بالدرهم الإماراتي في صفحة الأسعار للمدد الشهرية والربع سنوية والسنوية، وتُضاف ضريبة القيمة المضافة حيثما تنطبق.',
-            'يمكنك الدفع بالبطاقة عبر مزوّد الدفع Stripe أو بالتحويل البنكي، وتبدأ مدة الاشتراك بعد تأكيد الدفع. ولا نحتفظ ببيانات بطاقتك.',
+            'تُعرض الأسعار بالدرهم الإماراتي في صفحة الأسعار للمدد الشهرية والربع سنوية والسنوية. لا تُفرض ضريبة قيمة مضافة.',
+            'الدفع عن طريق التحويل البنكي إلى بيانات الحساب التي نوفرها. يرجى استخدام مرجع الدفع الذي نعطيك إياه حتى نتمكن من مطابقة دفعتك. تبدأ فترة الاشتراك بعد استلام الدفع وتأكيده. الأسعار بالدرهم الإماراتي كما هي معروضة، ولا تُفرض ضريبة قيمة مضافة. الرسوم البنكية إن وجدت على عاتقك.',
             'لا تتجدد الاشتراكات تلقائياً؛ يمكنك قبل انتهاء مدتك التجديد أو تغيير الباقة من صفحة الاشتراك. وإذا انتهت المدة دون تجديد يتوقف الوصول حتى تدفع من جديد.',
             'يجوز لنا تعديل الأسعار للمدد المستقبلية بإشعار مسبق لا يقل عن 30 يوماً، ولا يسري أي تعديل على مدة دفعتَ ثمنها.',
         ]],
@@ -136,4 +136,4 @@
         ]],
     ];
 @endphp
-<x-legal-page :title="__('شروط الاستخدام')" updated="2026-10-27" :sections="$sections" />
+<x-legal-page :title="__('شروط الاستخدام')" updated="2026-12-28" :sections="$sections" />

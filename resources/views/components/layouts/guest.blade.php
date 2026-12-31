@@ -30,7 +30,7 @@
                 @endauth
             </div>
         </div>
-    </header>
+    </header>@if(request()->is("blog*") || request()->is("ar/blog*") || request()->is("en/blog*"))<nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-5 px-4 pb-3 text-sm font-medium"><a href="/#features">{{ app()->getLocale()==="ar" ? "المزايا" : "Features" }}</a><a href="/#pricing">{{ app()->getLocale()==="ar" ? "الأسعار" : "Pricing" }}</a><a href="/blog">{{ app()->getLocale()==="ar" ? "المدوّنة" : "Blog" }}</a><a href="/contact">{{ app()->getLocale()==="ar" ? "تواصل معنا" : "Contact" }}</a></nav>@endif
     <main class="mx-auto max-w-6xl px-6 py-10">
         @foreach(['success' => 'bg-emerald-50 text-emerald-800 ring-emerald-600/20', 'info' => 'bg-amber-50 text-amber-800 ring-amber-600/20', 'error' => 'bg-rose-50 text-rose-800 ring-rose-600/20'] as $key => $style)
             @if(session($key))
@@ -43,7 +43,7 @@
             </div>
         @endif
         {{ $slot }}
-    </main>
+    </main>@if(request()->is("blog*") || request()->is("ar/blog*") || request()->is("en/blog*"))<footer class="mx-auto max-w-6xl px-4 py-8 text-center text-sm opacity-80"><a href="/blog">{{ app()->getLocale()==="ar" ? "المدوّنة" : "Blog" }}</a> · <a href="/tools/payment-reminder">{{ app()->getLocale()==="ar" ? "مولّد رسائل التذكير" : "Reminder generator" }}</a> · <a href="/contact">{{ app()->getLocale()==="ar" ? "تواصل معنا" : "Contact" }}</a> · <a href="/terms">{{ app()->getLocale()==="ar" ? "شروط الاستخدام" : "Terms" }}</a> · <a href="/privacy">{{ app()->getLocale()==="ar" ? "سياسة الخصوصية" : "Privacy" }}</a><div class="mt-2">© {{ date("Y") }} {{ app()->getLocale()==="ar" ? "تحصيلي" : "Tahselly" }}</div></footer>@endif
     <x-whatsapp-float />
 </body>
 </html>

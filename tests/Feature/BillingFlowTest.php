@@ -39,12 +39,18 @@ class BillingFlowTest extends TestCase
 
     public function test_language_choice_survives_signing_out(): void
     {
-        $this->get('/terms')->assertSee('lang="en"', false);
+        $this->get('/en/terms')->assertSee('lang="en"', false);
         $this->post(route('locale', 'ar'))->assertCookie('locale', 'ar');
 
         // A new session (e.g. after signing out) still remembers the choice through the cookie
         $this->flushSession();
-        $this->withCookie('locale', 'ar')->get('/terms')->assertSee('lang="ar"', false);
+        $this->withCookie('locale', 'ar')->get('/terms')->assertRedirect('/ar/terms');
+    }
+
+    public function test_switching_language_on_a_language_url_opens_the_same_page_and_remembers_it(): void
+    {
+        $this->from('/en/blog')->post(route('locale', 'ar'))->assertRedirect('/ar/blog')->assertCookie('locale', 'ar');
+        $this->from('/en')->post(route('locale', 'ar'))->assertRedirect('/ar/');
     }
 
     public function test_subscribers_cannot_buy_a_lower_plan_or_a_shorter_period(): void

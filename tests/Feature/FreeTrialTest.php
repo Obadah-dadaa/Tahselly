@@ -105,12 +105,12 @@ class FreeTrialTest extends TestCase
     public function test_legal_pages_render_in_both_languages(): void
     {
         $this->post(route('locale', 'ar'));
-        $this->get(route('legal.terms'))->assertOk()->assertSee('التجربة المجانية');
-        $this->get(route('legal.privacy'))->assertOk()->assertSee('45 لسنة 2021');
+        $this->get('/ar/terms')->assertOk()->assertSee('التجربة المجانية');
+        $this->get('/ar/privacy')->assertOk()->assertSee('45 لسنة 2021');
 
         $this->post(route('locale', 'en'));
-        $this->get(route('legal.terms'))->assertOk()->assertSee('Free trial');
-        $this->get(route('legal.privacy'))->assertOk()->assertSee('Decree-Law No. 45 of 2021');
+        $this->get('/en/terms')->assertOk()->assertSee('Free trial');
+        $this->get('/en/privacy')->assertOk()->assertSee('Decree-Law No. 45 of 2021');
     }
 
     public function test_trial_owners_land_on_the_trial_welcome_after_confirming_email_and_every_login(): void

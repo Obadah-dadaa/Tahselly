@@ -18,19 +18,19 @@ class BlogTest extends TestCase
 
     public function test_blog_lists_and_shows_articles_in_both_languages(): void
     {
-        $this->get('/blog?lang=en')->assertOk()
+        $this->get('/en/blog')->assertOk()
             ->assertSee('How to Collect Overdue Invoices in the UAE')
             ->assertSee(route('blog.show', 'payment-reminder-templates'), false);
 
-        $this->get('/blog/collect-overdue-invoices-uae?lang=ar')->assertOk()
+        $this->get('/ar/blog/collect-overdue-invoices-uae')->assertOk()
             ->assertSee('كيف تحصّل فواتيرك المتأخرة في الإمارات')
             ->assertSee('"@type":"BlogPosting"', false)
             ->assertSee('<link rel="alternate" hreflang="en"', false)
             ->assertSee('<table>', false)
             ->assertSee(route('trial.create'), false);
 
-        $this->get('/blog/no-such-article')->assertNotFound();
-        $this->get('/sitemap.xml')->assertSee(route('blog.show', 'accounts-receivable-aging-explained').'?lang=ar', false);
+        $this->get('/en/blog/no-such-article')->assertNotFound();
+        $this->get('/sitemap.xml')->assertSee(url('/ar/blog/accounts-receivable-aging-explained'), false);
     }
 
     public function test_every_article_exists_in_arabic_and_english(): void

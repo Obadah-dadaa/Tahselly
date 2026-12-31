@@ -39,7 +39,7 @@ class BetaEditionTest extends TestCase
 
     public function test_the_beta_shows_no_prices_plans_or_payment_and_is_hidden_from_search(): void
     {
-        $this->get('/?lang=ar')->assertOk()
+        $this->get('/ar')->assertOk()
             ->assertSee('BETA')
             ->assertSee('id="interest"', false)
             ->assertSee(route('interest.store'), false)
@@ -51,7 +51,7 @@ class BetaEditionTest extends TestCase
         $this->get('/subscribe/freelancer')->assertNotFound();
         $this->get('/sitemap.xml')->assertNotFound();
         $this->get('/robots.txt')->assertOk()->assertSee('Disallow: /');
-        $this->get('/terms?lang=ar')->assertOk()->assertSee('شروط استخدام النسخة التجريبية')->assertSee('50 فاتورة');
+        $this->get('/ar/terms')->assertOk()->assertSee('شروط استخدام النسخة التجريبية')->assertSee('50 فاتورة');
         $this->get('/start?lang=ar')->assertOk()->assertSee('نسخة تجريبية مجانية بالكامل')->assertDontSee('name="plan"', false);
     }
 
@@ -144,7 +144,7 @@ class BetaEditionTest extends TestCase
     public function test_the_live_site_is_unchanged(): void
     {
         config(['tahselly.edition' => 'live']);
-        $this->get('/?lang=ar')->assertOk()->assertSee('id="pricing"', false)->assertDontSee('id="interest"', false);
+        $this->get('/ar')->assertOk()->assertSee('id="pricing"', false)->assertDontSee('id="interest"', false);
         $this->get('/subscribe/freelancer')->assertOk();
         $this->get('/robots.txt')->assertSee('Sitemap:');
     }

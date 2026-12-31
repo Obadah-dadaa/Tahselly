@@ -4,10 +4,10 @@
 @php $u = $route === 'landing' ? route($route).'/' : route($route); @endphp
 @foreach(['en', 'ar'] as $lang)
     <url>
-        <loc>{{ $u }}?lang={{ $lang }}</loc>
-        <xhtml:link rel="alternate" hreflang="ar" href="{{ $u }}?lang=ar" />
-        <xhtml:link rel="alternate" hreflang="en" href="{{ $u }}?lang=en" />
-        <xhtml:link rel="alternate" hreflang="x-default" href="{{ $u }}" />
+        <loc>{{ url('/' . $lang . parse_url($u, PHP_URL_PATH)) }}</loc>
+        <xhtml:link rel="alternate" hreflang="ar" href="{{ url('/ar' . parse_url($u, PHP_URL_PATH)) }}" />
+        <xhtml:link rel="alternate" hreflang="en" href="{{ url('/en' . parse_url($u, PHP_URL_PATH)) }}" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="{{ url('/ar' . parse_url($u, PHP_URL_PATH)) }}" />
         <changefreq>{{ $route === 'landing' ? 'weekly' : 'monthly' }}</changefreq>
         <priority>{{ $priority }}</priority>
     </url>
@@ -16,9 +16,9 @@
 @foreach($posts as $slug)
 @foreach(['en', 'ar'] as $lang)
     <url>
-        <loc>{{ route('blog.show', $slug) }}?lang={{ $lang }}</loc>
-        <xhtml:link rel="alternate" hreflang="ar" href="{{ route('blog.show', $slug) }}?lang=ar" />
-        <xhtml:link rel="alternate" hreflang="en" href="{{ route('blog.show', $slug) }}?lang=en" />
+        <loc>{{ route('locale.blog.show', [$lang, $slug]) }}</loc>
+        <xhtml:link rel="alternate" hreflang="ar" href="{{ route('locale.blog.show', ['ar', $slug]) }}" />
+        <xhtml:link rel="alternate" hreflang="en" href="{{ route('locale.blog.show', ['en', $slug]) }}" />
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>

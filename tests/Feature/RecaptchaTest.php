@@ -32,7 +32,7 @@ class RecaptchaTest extends TestCase
 
     public function test_forms_load_the_invisible_widget_once_keys_are_set(): void
     {
-        foreach (['/contact', '/login', '/forgot-password', route('trial.create')] as $url) {
+        foreach (['/en/contact', '/login', '/forgot-password', route('trial.create')] as $url) {
             $this->get($url)->assertOk()->assertSee('recaptcha/api.js?render=site-key', false)->assertSee('data-recaptcha=', false);
         }
     }

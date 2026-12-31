@@ -16,7 +16,14 @@ class PreferenceController extends Controller
         $request->session()->put('locale', $locale);
         $request->user()?->forceFill(['locale' => $locale])->save();
 
-        return back()->withCookie(cookie('locale', $locale, SetPreferences::COOKIE_MINUTES));
+        $cookie = cookie('locale', $locale, SetPreferences::COOKIE_MINUTES);
+        // On a language URL (/ar/..., /en/...) go to the same page in the new language
+        $path = parse_url(url()->previous(), PHP_URL_PATH) ?? '/';
+        if (preg_match('#^/(ar|en)(/|$)#', $path)) {
+            return redirect('/'.$locale.(substr($path, 3) ?: '/'))->withCookie($cookie);
+        }
+
+        return back()->withCookie($cookie);
     }
 
     public function theme(Request $request, string $theme): RedirectResponse

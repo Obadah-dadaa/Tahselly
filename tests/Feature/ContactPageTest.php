@@ -21,11 +21,11 @@ class ContactPageTest extends TestCase
 
     public function test_contact_page_shows_the_details_and_emails_messages_to_support(): void
     {
-        $this->get(route('contact'))->assertOk()
+        $this->get('/en/contact')->assertOk()
             ->assertSee('Obadah Dadaa')
             ->assertSee('mailto:obadah@tahselly.com', false)
             ->assertSee('https://wa.me/', false);
-        $this->get(route('landing'))->assertSee(route('contact'), false);
+        $this->get('/en')->assertSee(route('contact'), false);
 
         $this->post(route('contact.store'), [
             'name' => 'Sara', 'email' => 'sara@agency.test', 'company' => 'Agency', 'message' => 'Do you support quarterly billing?',

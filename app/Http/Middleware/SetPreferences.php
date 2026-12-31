@@ -18,6 +18,18 @@ class SetPreferences
 
     public function handle(Request $request, Closure $next): Response
     {
+        $segments = $request->segments();
+        $public = ["blog", "contact", "terms", "privacy", "tools"];
+        if ($request->isMethod("GET") && in_array($segments[0] ?? null, ["ar", "en"], true)) {
+            session(["locale" => $segments[0]]);
+            app()->setLocale($segments[0]);
+        } elseif ($request->isMethod("GET") && ($request->path() === "/" || in_array($segments[0] ?? null, $public, true))) {
+            $locale = in_array($request->query("lang"), ["ar", "en"], true) ? $request->query("lang") : (session("locale") ?: ($request->cookie("locale") ?: app()->getLocale()));
+            $locale = in_array($locale, ["ar", "en"], true) ? $locale : "ar";
+            $target = "/" . $locale . ($request->path() === "/" ? "/" : "/" . $request->path());
+            return redirect($target, 302);
+        }
+
         $user = $request->user();
         // ?lang=ar|en gives each language its own URL for search engines (hreflang); the visitor keeps it
         if (in_array($request->query('lang'), ['ar', 'en'], true)) {
@@ -35,6 +47,9 @@ class SetPreferences
         View::share('theme', $theme === 'dark' ? 'dark' : 'light');
         View::share('dir', app()->getLocale() === 'ar' ? 'rtl' : 'ltr');
 
+                if ($request->user()?->isDeveloper() && ($request->is("start") || $request->is("subscribe*") || $request->is("ar/start") || $request->is("en/start") || $request->is("ar/subscribe*") || $request->is("en/subscribe*"))) {
+            return redirect("/developer")->with("staff_notice", app()->getLocale() === "ar" ? "أنت مسجّل الدخول كمطوّر — تم تحويلك إلى لوحة المبرمج." : "You are signed in as developer — redirected to the developer dashboard.");
+        }
         return $next($request);
     }
 }

@@ -15,7 +15,7 @@
             [
                 'Account data: name, email, mobile number, company name, address and tax registration number (TRN).',
                 'Data you upload: your clients’ names and contact details, invoices, amounts, due dates, payments and the reminder messages you send.',
-                'Billing data: plan, period, amounts and payment references. Card payments are processed by Stripe; we never see or store full card numbers.',
+                'Billing data: plan, period, amounts and payment references. Payment is by bank transfer; we do not collect or store card details.',
                 'Usage and security data: sign-ins, actions taken in the account (activity log), IP address and technical logs.',
                 'Cookies: only those needed to keep you signed in, protect forms, and remember your language and light/dark preference. We do not use advertising cookies.',
             ],
@@ -32,14 +32,13 @@
         ['Sharing', [
             'We share data only with providers that help us run the Service, under contracts that protect it:',
             [
-                'Stripe — card payments;',
                 'our email delivery provider — sending reminders and service emails;',
                 'our hosting provider — storing the application and database.',
             ],
             'WhatsApp reminders open on your own device through wa.me links; we do not send your clients’ data to WhatsApp ourselves. We may also disclose data when required by UAE law or a competent authority.',
         ]],
         ['International transfers', [
-            'Some providers (such as Stripe) may process data outside the UAE. When that happens we rely on transfers permitted by UAE law and on providers that offer appropriate safeguards.',
+            'Some providers may process data outside the UAE. When that happens we rely on transfers permitted by UAE law and on providers that offer appropriate safeguards.',
         ]],
         ['Data retention', [
             'We keep account data for as long as your account exists. If your trial or subscription ends and you do not return, we keep your data for 90 days so you can resume, then we may delete it. We keep billing records for as long as tax law requires, and security logs for up to 12 months.',
@@ -73,7 +72,7 @@
             [
                 'بيانات الحساب: الاسم والبريد الإلكتروني ورقم الجوال واسم الشركة وعنوانها ورقم التسجيل الضريبي.',
                 'البيانات التي ترفعها: أسماء عملائك وبيانات التواصل معهم، والفواتير والمبالغ وتواريخ الاستحقاق والدفعات، ونصوص التذكيرات التي ترسلها.',
-                'بيانات الفوترة: الباقة والمدة والمبالغ ومراجع الدفع. تُعالَج المدفوعات بالبطاقة عبر Stripe، ولا نطّلع على أرقام البطاقات الكاملة ولا نخزنها.',
+            'بيانات الفوترة: الخطة والفترة والمبالغ ومراجع الدفع. الدفع عن طريق التحويل البنكي؛ لا نجمع أو نخزن بيانات بطاقات.',
                 'بيانات الاستخدام والأمان: عمليات الدخول، والإجراءات داخل الحساب (سجل النشاط)، وعنوان IP، والسجلات التقنية.',
                 'ملفات تعريف الارتباط (الكوكيز): الضرورية فقط لإبقائك مسجلاً للدخول وحماية النماذج وتذكّر اللغة والمظهر الفاتح أو الداكن. ولا نستخدم كوكيز إعلانية.',
             ],
@@ -90,14 +89,13 @@
         ['مشاركة البيانات', [
             'نشارك البيانات فقط مع مزوّدين يساعدوننا في تشغيل الخدمة، بموجب عقود تحميها:',
             [
-                'Stripe — للمدفوعات بالبطاقة؛',
                 'مزوّد إرسال البريد الإلكتروني — لإرسال التذكيرات ورسائل الخدمة؛',
                 'مزوّد الاستضافة — لتخزين التطبيق وقاعدة البيانات.',
             ],
             'تُفتح تذكيرات واتساب على جهازك أنت عبر روابط wa.me، ولا نرسل بيانات عملائك إلى واتساب بأنفسنا. وقد نفصح عن البيانات إذا اقتضى ذلك القانون الإماراتي أو طلبته جهة مختصة.',
         ]],
         ['النقل خارج الدولة', [
-            'قد يعالج بعض المزوّدين (مثل Stripe) البيانات خارج دولة الإمارات، وعندها نعتمد على صور النقل التي يجيزها القانون الإماراتي وعلى مزوّدين يوفّرون ضمانات ملائمة.',
+            'قد يعالج بعض مقدمي الخدمة البيانات خارج الإمارات. عند حدوث ذلك نعتمد على ضمانات النقل التي يتطلبها القانون.',
         ]],
         ['مدة الاحتفاظ بالبيانات', [
             'نحتفظ ببيانات الحساب طوال وجوده. وإذا انتهت تجربتك أو اشتراكك ولم تعد، نحتفظ ببياناتك 90 يوماً لتتمكن من الاستئناف، ثم يجوز لنا حذفها. ونحتفظ بسجلات الفوترة طوال المدة التي يفرضها قانون الضرائب، وبسجلات الأمان حتى 12 شهراً.',
@@ -121,4 +119,4 @@
         ]],
     ];
 @endphp
-<x-legal-page :title="__('سياسة الخصوصية')" updated="2026-10-27" :sections="$sections" />
+<x-legal-page :title="__('سياسة الخصوصية')" updated="2026-12-28" :sections="$sections" />

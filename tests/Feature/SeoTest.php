@@ -19,24 +19,24 @@ class SeoTest extends TestCase
 
     public function test_home_page_has_search_and_sharing_tags_in_each_language(): void
     {
-        $this->get('/?lang=ar')->assertOk()
+        $this->get('/ar')->assertOk()
             ->assertSee('<html lang="ar"', false)
             ->assertSee('نظام متابعة الفواتير وتذكير العملاء بالدفع في الإمارات')
-            ->assertSee('<link rel="alternate" hreflang="en" href="'.url('/').'/?lang=en">', false)
+            ->assertSee('<link rel="alternate" hreflang="en" href="'.url('/en'), false)
             ->assertSee('<meta property="og:image" content="'.asset('og-image.png').'">', false)
             ->assertSee('"@type":"SoftwareApplication"', false)
             ->assertSee('"priceCurrency":"AED"', false)
             ->assertSee('index, follow', false);
 
-        $this->get('/?lang=en')->assertSee('Invoice Follow-up &amp; Payment Reminder Software for UAE Businesses', false);
+        $this->get('/en')->assertSee('Invoice Follow-up &amp; Payment Reminder Software for UAE Businesses', false);
     }
 
     public function test_sitemap_lists_public_pages_and_private_pages_are_not_indexed(): void
     {
         $this->get('/sitemap.xml')->assertOk()
             ->assertHeader('Content-Type', 'application/xml')
-            ->assertSee(url('/').'/?lang=ar', false)
-            ->assertSee(route('contact').'?lang=en', false)
+            ->assertSee('<loc>'.url('/ar'), false)
+            ->assertSee(url('/en/contact'), false)
             ->assertDontSee('/owner', false);
 
         $this->get(route('login'))->assertSee('noindex', false);

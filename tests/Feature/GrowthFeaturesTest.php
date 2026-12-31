@@ -56,9 +56,9 @@ class GrowthFeaturesTest extends TestCase
 
     public function test_the_reminder_generator_is_public_and_in_the_sitemap(): void
     {
-        $this->get(route('tools.reminder'))->assertOk()->assertSee('{client}', false)->assertSee(route('demo.start'), false);
+        $this->get('/en/tools/payment-reminder')->assertOk()->assertSee('{client}', false)->assertSee(route('demo.start'), false);
         $this->get('/sitemap.xml')->assertOk()->assertSee('/tools/payment-reminder', false);
-        $this->get(route('blog.index'))->assertSee(route('tools.reminder'), false);
+        $this->get('/en/blog')->assertSee(route('tools.reminder'), false);
     }
 
     public function test_a_referred_company_gets_a_longer_trial_and_pays_the_referrer_in_free_days(): void
@@ -110,7 +110,7 @@ class GrowthFeaturesTest extends TestCase
         $this->setting('founding_offer_seats', '1');
         $plan = Plan::query()->where('code', 'freelancer')->first();
 
-        $this->get('/')->assertSee('50%');
+        $this->get('/en')->assertSee('50%');
         $this->post(route('subscribe.store', 'freelancer'), $this->signup('first@co.test') + ['cycle' => 'yearly', 'payment_method' => 'card']);
         $first = Subscription::query()->latest('id')->first();
         $this->assertEquals($plan->priceFor('yearly') / 2, $first->amount);
@@ -123,7 +123,7 @@ class GrowthFeaturesTest extends TestCase
         auth()->logout();
         $this->post(route('subscribe.store', 'freelancer'), $this->signup('late@co.test') + ['cycle' => 'monthly', 'payment_method' => 'card']);
         $this->assertEquals($plan->priceFor('monthly'), Subscription::query()->latest('id')->first()->amount);
-        $this->get('/')->assertDontSee(__('عرض المؤسسين: خصم :percent% مدى الحياة', ['percent' => 50]));
+        $this->get('/ar')->assertDontSee(__('عرض المؤسسين: خصم :percent% مدى الحياة', ['percent' => 50]));
     }
 
     public function test_the_beta_shows_the_live_founding_offer_and_rewards_referrals_when_access_is_granted(): void
@@ -131,7 +131,7 @@ class GrowthFeaturesTest extends TestCase
         config(['tahselly.edition' => 'beta', 'tahselly.live_url' => 'https://live.test']);
         Http::fake(['live.test/founding-offer.json' => Http::response(['open' => true, 'percent' => 50, 'seats' => 20, 'left' => 17])]);
 
-        $this->get('/?lang=ar')->assertOk()->assertSee('باقي 17 مكاناً')->assertSee('id="integrations"', false)
+        $this->get('/ar')->assertOk()->assertSee('باقي 17 مكاناً')->assertSee('id="integrations"', false)
             ->assertSee('tahselly-promo-v2-ar.mp4', false);
         $this->assertSame(0, FoundingOffer::discountFor(null)); // nothing is sold on the beta
 

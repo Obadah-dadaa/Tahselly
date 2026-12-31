@@ -34,7 +34,7 @@ class DemoTest extends TestCase
 
     public function test_the_landing_page_offers_the_demo_whatsapp_and_free_setup(): void
     {
-        $this->get('/')->assertOk()
+        $this->get('/en')->assertOk()
             ->assertSee(route('demo.start'), false)
             ->assertSee('wa.me/971568640530', false)
             ->assertSee('id="setup"', false);

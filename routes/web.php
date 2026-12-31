@@ -222,8 +222,8 @@ Route::prefix('{locale}')->whereIn('locale', ['ar', 'en'])->middleware('track')-
     Route::get('/blog', [BlogController::class, 'index'])->name('locale.blog');
     Route::get('/blog/{slug}', fn () => app(\App\Http\Controllers\BlogController::class)->show(request()->segment(3)))->name('locale.blog.show');
     Route::get('/contact', [ContactController::class, 'show'])->name('locale.contact');
-    Route::get('/terms', fn () => view('legal.terms'))->name('locale.terms');
-    Route::get('/privacy', fn () => view('legal.privacy'))->name('locale.privacy');
+    Route::get('/terms', fn () => view(Edition::isBeta() ? 'legal.beta-terms' : 'legal.terms'))->name('locale.terms');
+    Route::get('/privacy', fn () => view(Edition::isBeta() ? 'legal.beta-privacy' : 'legal.privacy'))->name('locale.privacy');
     Route::get('/tools/payment-reminder', fn () => view('tools.payment-reminder'))->name('locale.tools.payment-reminder');
     Route::get('/start', fn () => redirect('/start?lang=' . request()->segment(1)))->name('locale.start');
 });

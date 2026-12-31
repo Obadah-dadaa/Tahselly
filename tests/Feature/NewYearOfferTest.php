@@ -38,7 +38,7 @@ class NewYearOfferTest extends TestCase
     public function test_paying_during_the_offer_gets_the_discount_and_an_extra_month_once(): void
     {
         $this->travelTo(NewYearOffer::endsAt()->subDays(3));
-        $this->withSession(['locale' => 'ar'])->get('/')->assertOk()->assertSee('عرض رأس السنة');
+        $this->get('/ar')->assertOk()->assertSee('عرض رأس السنة');
 
         $subscription = $this->subscribe();
 
@@ -51,16 +51,16 @@ class NewYearOfferTest extends TestCase
     public function test_the_landing_page_has_the_offer_reminder_popup_for_guests_only_while_the_offer_runs(): void
     {
         $this->travelTo(NewYearOffer::endsAt()->subDays(3));
-        $this->withSession(['locale' => 'ar'])->get('/')->assertOk()->assertSee('id="ny-popup"', false)->assertSee('ابتداءً من 74 درهم');
+        $this->get('/ar')->assertOk()->assertSee('id="ny-popup"', false)->assertSee('ابتداءً من 74 درهم');
 
         $this->travelTo(NewYearOffer::endsAt());
-        $this->get('/')->assertOk()->assertDontSee('id="ny-popup"', false);
+        $this->get('/ar')->assertOk()->assertDontSee('id="ny-popup"', false);
     }
 
     public function test_the_offer_ends_after_the_first_of_january(): void
     {
         $this->travelTo(NewYearOffer::endsAt());
-        $this->withSession(['locale' => 'ar'])->get('/')->assertOk()->assertDontSee('عرض رأس السنة');
+        $this->get('/ar')->assertOk()->assertDontSee('عرض رأس السنة');
 
         $subscription = $this->subscribe();
 
