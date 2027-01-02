@@ -69,6 +69,12 @@ class DemoTest extends TestCase
 
         \App\Models\ActivityLog::record('invoice.created', 'إنشاء فاتورة INV-9');
         Http::assertSent(fn ($r) => str_contains($r['text'] ?? '', 'إنشاء فاتورة INV-9') && str_contains($r['text'], 'iPhone'));
+
+        Http::fake();
+        foreach (range(1, 20) as $i) {
+            \App\Models\ActivityLog::record('client.created', 'إضافة عميل '.$i);
+        }
+        Http::assertSentCount(14); // 15 per demo per 10 minutes, one already used
     }
 
     public function test_the_demo_never_sends_real_messages(): void

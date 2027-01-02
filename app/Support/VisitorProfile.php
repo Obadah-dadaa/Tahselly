@@ -71,14 +71,15 @@ class VisitorProfile
     public static function lines(Request $request): array
     {
         $p = self::of($request);
-        $ref = parse_url((string) $request->headers->get('referer'), PHP_URL_HOST);
+        $ref = substr((string) parse_url((string) $request->headers->get('referer'), PHP_URL_HOST), 0, 100);
+        $country = (string) $request->headers->get('CF-IPCountry');
 
         return [
             'الحكم' => $p['verdict'],
             'الأسباب' => $p['reasons'] ? implode(' · ', $p['reasons']) : 'كل الإشارات طبيعية',
             'الجهاز' => $p['device'].' · '.$p['browser'],
-            'لغة المتصفح' => substr((string) $request->headers->get('Accept-Language'), 0, 40) ?: null,
-            'البلد' => $request->headers->get('CF-IPCountry'),
+            'لغة المتصفح' => mb_substr((string) $request->headers->get('Accept-Language'), 0, 40) ?: null,
+            'البلد' => preg_match('/^[A-Z]{2}$/', $country) ? $country : null,
             'جاء من' => $ref && $ref !== $request->getHost() ? $ref : 'مباشر (رابط أو تطبيق)',
             'User-Agent' => substr((string) $request->userAgent(), 0, 200),
         ];

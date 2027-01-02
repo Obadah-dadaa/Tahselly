@@ -23,8 +23,9 @@ class ActivityLog extends Model
         $user = Auth::user();
 
         // What a demo visitor does (adds invoices, sends reminders…) goes to the owner's Telegram
+        // capped at 15 alerts per demo per 10 minutes so a bot clicking around can't flood the chat
         if ($user?->company?->isDemo()) {
-            \App\Services\Telegram::notify('🧪', session('demo_visitor', 'ديمو #'.$user->company_id), ['' => $description]);
+            \Illuminate\Support\Facades\RateLimiter::attempt('demo-tg:'.$user->company_id, 15, fn () => \App\Services\Telegram::notify('🧪', session('demo_visitor', 'ديمو #'.$user->company_id), ['' => mb_substr($description, 0, 500)]), 600);
         }
 
         return static::create([
