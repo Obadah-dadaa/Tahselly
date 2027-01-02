@@ -71,16 +71,17 @@
                 <p class="text-xs text-slate-500">{{ __('الزوار مجهولون: نحفظ الصفحة والمصدر فقط، دون أسماء أو عناوين IP. كل زائر يُحسب مرة في اليوم.') }}</p>
             </div>
             <table class="w-full text-sm">
-                <thead class="bg-slate-50 text-xs text-slate-500"><tr><th class="px-5 py-2 text-start">{{ __('الوقت') }}</th><th class="px-5 py-2 text-start">{{ __('الصفحة') }}</th><th class="px-5 py-2 text-start">{{ __('المصدر') }}</th></tr></thead>
+                <thead class="bg-slate-50 text-xs text-slate-500"><tr><th class="px-5 py-2 text-start">{{ __('الوقت') }}</th><th class="px-5 py-2 text-start">{{ __('الصفحة') }}</th><th class="px-5 py-2 text-start">{{ __('المصدر') }}</th><th class="px-5 py-2 text-start">{{ __('الحكم') }}</th></tr></thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse($recentVisits as $visit)
                         <tr>
                             <td class="whitespace-nowrap px-5 py-2.5 text-slate-500" dir="ltr">{{ \Illuminate\Support\Carbon::parse($visit->created_at)->timezone('Asia/Dubai')->format('m-d H:i') }}</td>
                             <td class="px-5 py-2.5 font-medium text-ink" dir="ltr">/{{ ltrim($visit->path, '/') }}</td>
                             <td class="px-5 py-2.5 text-slate-600" dir="ltr">{{ $visit->referrer ?: __('مباشر') }}</td>
+                            <td class="whitespace-nowrap px-5 py-2.5 text-slate-600" title="{{ $visit->device }}">{{ \App\Support\VisitorProfile::label($visit->score === null ? null : (float) $visit->score) }}@if($visit->score !== null) <span class="text-xs text-slate-400" dir="ltr">{{ $visit->score }}</span>@endif</td>
                         </tr>
                     @empty
-                        <tr><td colspan="3" class="px-5 py-8 text-center text-slate-400">{{ __('لا توجد زيارات بعد.') }}</td></tr>
+                        <tr><td colspan="4" class="px-5 py-8 text-center text-slate-400">{{ __('لا توجد زيارات بعد.') }}</td></tr>
                     @endforelse
                 </tbody>
             </table>

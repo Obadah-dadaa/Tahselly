@@ -25,23 +25,40 @@ class Recaptcha
             return false;
         }
 
+        $result = self::verify($token, $ip);
+        if ($result === null) {
+            return true; // Google unreachable: don't lock real customers out; the routes stay rate-limited
+        }
+
+        return ($result['success'] ?? false) === true
+            && ($result['action'] ?? null) === $action
+            && (float) ($result['score'] ?? 0) >= (float) config('services.recaptcha.min_score', 0.5);
+    }
+
+    /** Google's 0.0 (bot) … 1.0 (human) score for a valid token made for $action; null otherwise. */
+    public static function score(?string $token, string $action, ?string $ip): ?float
+    {
+        $result = blank($token) ? null : self::verify($token, $ip);
+
+        return ($result['success'] ?? false) === true && ($result['action'] ?? null) === $action ? self::$lastScore : null;
+    }
+
+    /** @return array<string, mixed>|null  null when Google can't be reached */
+    private static function verify(string $token, ?string $ip): ?array
+    {
         try {
-            $result = Http::asForm()->timeout(5)->post('https://www.google.com/recaptcha/api/siteverify', [
+            $result = (array) Http::asForm()->timeout(5)->post('https://www.google.com/recaptcha/api/siteverify', [
                 'secret' => config('services.recaptcha.secret_key'),
                 'response' => $token,
                 'remoteip' => $ip,
             ])->json();
         } catch (\Throwable $e) {
-            // Google unreachable: don't lock real customers out; the routes stay rate-limited
             Log::warning('reCAPTCHA check skipped: '.$e->getMessage());
 
-            return true;
+            return null;
         }
-
         self::$lastScore = isset($result['score']) ? (float) $result['score'] : null;
 
-        return ($result['success'] ?? false) === true
-            && ($result['action'] ?? null) === $action
-            && (float) ($result['score'] ?? 0) >= (float) config('services.recaptcha.min_score', 0.5);
+        return $result;
     }
 }

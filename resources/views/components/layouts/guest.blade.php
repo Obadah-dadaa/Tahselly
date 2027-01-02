@@ -45,5 +45,6 @@
         {{ $slot }}
     </main>@if(request()->is("blog*") || request()->is("ar/blog*") || request()->is("en/blog*"))<footer class="mx-auto max-w-6xl px-4 py-8 text-center text-sm opacity-80"><a href="/blog">{{ app()->getLocale()==="ar" ? "المدوّنة" : "Blog" }}</a> · <a href="/tools/payment-reminder">{{ app()->getLocale()==="ar" ? "مولّد رسائل التذكير" : "Reminder generator" }}</a> · <a href="/contact">{{ app()->getLocale()==="ar" ? "تواصل معنا" : "Contact" }}</a> · <a href="/terms">{{ app()->getLocale()==="ar" ? "شروط الاستخدام" : "Terms" }}</a> · <a href="/privacy">{{ app()->getLocale()==="ar" ? "سياسة الخصوصية" : "Privacy" }}</a><div class="mt-2">© {{ date("Y") }} {{ app()->getLocale()==="ar" ? "تحصيلي" : "Tahselly" }}</div></footer>@endif
     <x-whatsapp-float />
+    <x-visit-check />
 </body>
 </html>

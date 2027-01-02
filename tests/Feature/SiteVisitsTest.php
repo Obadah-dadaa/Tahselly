@@ -61,4 +61,27 @@ class SiteVisitsTest extends TestCase
             ->assertSee(__('مشتركون يدفعون'))
             ->assertSee(__(':count تنتهي تجربتهم خلال 3 أيام', ['count' => 1]));
     }
+
+    public function test_each_visitor_gets_an_invisible_recaptcha_verdict_on_the_dashboard_and_telegram(): void
+    {
+        config(['services.recaptcha.site_key' => 'site-key', 'services.recaptcha.secret_key' => 'secret',
+            'services.telegram.bot_token' => 'token', 'services.telegram.chat_id' => '1']);
+        \Illuminate\Support\Facades\Http::fake([
+            'www.google.com/recaptcha/*' => \Illuminate\Support\Facades\Http::response(['success' => true, 'action' => 'visit', 'score' => 0.9]),
+            'api.telegram.org/*' => \Illuminate\Support\Facades\Http::response(['ok' => true]),
+        ]);
+        $browser = ['User-Agent' => 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) Version/27.3 Mobile Safari/604.1'];
+
+        $this->withHeaders($browser)->get('/ar')->assertSee('grecaptcha.execute', false)->assertSee('visit-check', false);
+        $this->withHeaders($browser)->post(route('visit.check'), ['token' => 'abc'])->assertNoContent();
+        $this->withHeaders($browser)->post(route('visit.check'), ['token' => 'abc']); // once a day only
+
+        $this->assertEquals(0.9, (float) DB::table('site_visits')->value('score'));
+        $this->assertSame('iPhone · Safari', DB::table('site_visits')->value('device'));
+        \Illuminate\Support\Facades\Http::assertSent(fn ($r) => str_contains($r['text'] ?? '', 'زائر: 👤 حقيقي') && str_contains($r['text'], '/ar'));
+        \Illuminate\Support\Facades\Http::assertSentCount(2); // one Google check + one Telegram message
+
+        $developer = User::factory()->create(['role' => Role::Developer, 'company_id' => null]);
+        $this->actingAs($developer)->get(route('developer.dashboard'))->assertSee('👤 حقيقي');
+    }
 }

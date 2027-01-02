@@ -26,7 +26,7 @@ class TrackVisit
                 $day = today()->toDateString();
                 DB::table('site_visits')->insertOrIgnore([
                     'day' => $day,
-                    'visitor' => hash_hmac('sha256', $request->ip().'|'.$request->userAgent().'|'.$day, (string) config('app.key')),
+                    'visitor' => self::visitorKey($request),
                     'path' => mb_substr('/'.ltrim($request->path(), '/'), 0, 190),
                     'referrer' => $this->referrerHost($request),
                     'created_at' => now(),
@@ -37,6 +37,11 @@ class TrackVisit
         }
 
         return $response;
+    }
+
+    public static function visitorKey(Request $request): string
+    {
+        return hash_hmac('sha256', $request->ip().'|'.$request->userAgent().'|'.today()->toDateString(), (string) config('app.key'));
     }
 
     private function shouldCount(Request $request, Response $response): bool

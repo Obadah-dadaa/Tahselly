@@ -377,5 +377,6 @@
 @endguest
 
 <x-whatsapp-float />
+    <x-visit-check />
 </body>
 </html>

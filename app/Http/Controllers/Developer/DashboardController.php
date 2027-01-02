@@ -80,7 +80,7 @@ class DashboardController extends Controller
             'visitorChart' => $visitorChart,
             // Anonymous visits (no names are stored: visitors are a daily one-way hash, no IP)
             'linkClicks' => DB::table('link_clicks')->latest('id')->limit(10)->get(),
-            'recentVisits' => DB::table('site_visits')->latest('id')->limit(15)->get(['created_at', 'path', 'referrer']),
+            'recentVisits' => DB::table('site_visits')->latest('id')->limit(30)->get(['created_at', 'path', 'referrer', 'score', 'device']),
             // Registered people by their last activity (from the database sessions)
             'activeUsers' => User::query()->with('company')
                 ->joinSub(DB::table('sessions')->whereNotNull('user_id')->selectRaw('user_id, MAX(last_activity) as last_seen')->groupBy('user_id'), 's', 's.user_id', '=', 'users.id')

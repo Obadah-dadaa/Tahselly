@@ -23,6 +23,7 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\SubscribeController;
 use App\Http\Controllers\TrialController;
+use App\Http\Controllers\VisitCheckController;
 use App\Support\Blog;
 use App\Support\Edition;
 use App\Support\FoundingOffer;
@@ -104,6 +105,7 @@ Route::get('/contact', [ContactController::class, 'show'])->middleware('track')-
 // Personal links in outreach emails
 Route::get('/go/{ref}', [OutreachLinkController::class, 'show'])->where('ref', '[a-z0-9-]{2,80}')->name('go');
 Route::get('/go/{ref}/hit', [OutreachLinkController::class, 'hit'])->where('ref', '[a-z0-9-]{2,80}')->middleware('throttle:20,1')->name('go.hit');
+Route::post('/visit-check', VisitCheckController::class)->middleware('throttle:10,1')->name('visit.check');
 Route::post('/contact', [ContactController::class, 'store'])->middleware(['throttle:3,10', 'recaptcha:contact'])->name('contact.store');
 
 Route::middleware('guest')->group(function () {

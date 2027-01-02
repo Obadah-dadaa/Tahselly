@@ -62,6 +62,9 @@ Artisan::command('telegram:digest', function () {
     Telegram::notify('📊', 'ملخص اليوم '.$today->format('Y-m-d'), [
         'زوار جدد' => DB::table('site_visits')->whereDate('day', $today)->count(),
         'من غوغل' => DB::table('site_visits')->whereDate('day', $today)->where('referrer', 'like', '%google%')->count(),
+        'منهم حقيقيون (reCAPTCHA)' => DB::table('site_visits')->whereDate('day', $today)->where('score', '>=', 0.7)->count(),
+        'منهم بوت / مشبوه' => DB::table('site_visits')->whereDate('day', $today)->where('score', '<', 0.7)->count(),
+        'ما شغّلوا الصفحة' => DB::table('site_visits')->whereDate('day', $today)->whereNull('score')->count(),
         'تسجيلات جديدة' => Company::query()->where('status', '!=', 'demo')->whereDate('created_at', $today)->count(),
         'فتحوا الديمو الفوري' => Company::query()->where('status', 'demo')->whereDate('created_at', $today)->count(),
         'شركات في التجربة' => Company::query()->where('status', 'trial')->count(),

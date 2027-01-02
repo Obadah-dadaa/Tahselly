@@ -67,6 +67,17 @@ class VisitorProfile
         ];
     }
 
+    /** The visit verdict from a reCAPTCHA score; null = the page's script never ran. */
+    public static function label(?float $score): string
+    {
+        return match (true) {
+            $score === null => '⚪ ما شغّل الصفحة (بوت على الأغلب)',
+            $score >= 0.7 => '👤 حقيقي',
+            $score >= 0.5 => '❓ غير أكيد',
+            default => '🤖 بوت / أداة',
+        };
+    }
+
     /** Label => value lines for Telegram::notify(). @return array<string, string|null> */
     public static function lines(Request $request): array
     {
