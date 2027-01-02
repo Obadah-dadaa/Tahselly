@@ -92,6 +92,7 @@ class TrialController extends Controller
             'التجربة حتى' => $owner->company->trial_ends_at->format('Y-m-d'),
             'الباقة المختارة' => $plan?->name_en,
             'عن طريق إحالة من' => $referrer?->name,
+            ...\App\Support\VisitorProfile::lines($request),
         ], route('developer.companies.show', $owner->company_id));
         ActivityLog::record('trial.started', "بدء تجربة مجانية ({$days} يوم)".($plan ? ": {$plan->name}" : ''), [], $owner->company_id);
         $owner->sendEmailVerificationNotification();

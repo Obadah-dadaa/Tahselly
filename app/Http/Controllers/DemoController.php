@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\SystemSetting;
 use App\Services\DemoAccount;
 use App\Services\Telegram;
+use App\Support\VisitorProfile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -21,10 +22,14 @@ class DemoController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        Telegram::notify('👀', 'زائر فتح الديمو الفوري', [
-            'اللغة' => app()->getLocale(),
-            'جاء من' => parse_url((string) $request->headers->get('referer'), PHP_URL_QUERY) ?: '—',
-        ]);
+        $profile = VisitorProfile::of($request);
+        // Each alert about this demo names the visitor, not the sample company every demo shares
+        $request->session()->put('demo_visitor', "ديمو #{$user->company_id} · {$profile['device']} · {$profile['browser']} · {$profile['verdict']}");
+
+        Telegram::notify('👀', 'زائر فتح الديمو #'.$user->company_id, [
+            'لغة الموقع' => app()->getLocale(),
+            ...VisitorProfile::lines($request),
+        ], route('developer.companies.show', $user->company_id));
 
         return redirect()->route('home')->with('success', __('هذا حساب تجريبي فيه بيانات وهمية. جرّب كل شيء بحرية — لن تُرسل أي رسالة حقيقية.'))->with('conversion', 'demo_start');
     }

@@ -11,6 +11,9 @@ use Illuminate\Support\Facades\Log;
  */
 class Recaptcha
 {
+    /** Google's score for the last check in this request, for the owner's alerts */
+    public static ?float $lastScore = null;
+
     public static function enabled(): bool
     {
         return filled(config('services.recaptcha.site_key')) && filled(config('services.recaptcha.secret_key'));
@@ -34,6 +37,8 @@ class Recaptcha
 
             return true;
         }
+
+        self::$lastScore = isset($result['score']) ? (float) $result['score'] : null;
 
         return ($result['success'] ?? false) === true
             && ($result['action'] ?? null) === $action

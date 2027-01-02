@@ -22,6 +22,11 @@ class ActivityLog extends Model
     {
         $user = Auth::user();
 
+        // What a demo visitor does (adds invoices, sends reminders…) goes to the owner's Telegram
+        if ($user?->company?->isDemo()) {
+            \App\Services\Telegram::notify('🧪', session('demo_visitor', 'ديمو #'.$user->company_id), ['' => $description]);
+        }
+
         return static::create([
             'company_id' => $companyId ?? $user?->company_id,
             'user_id' => $user?->id,

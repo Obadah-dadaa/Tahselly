@@ -44,6 +44,7 @@ class ContactController extends Controller
             'البريد' => $data['email'],
             'الشركة' => $data['company'] ?? null,
             'الرسالة' => Str::limit($data['message'], 600),
+            ...\App\Support\VisitorProfile::lines($request),
         ]);
         try {
             Mail::to(SystemSetting::get('support_email'))->send(new ContactMessageMail($data));

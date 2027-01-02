@@ -55,6 +55,22 @@ class DemoTest extends TestCase
         Http::assertSent(fn ($request) => str_contains((string) $request['text'], 'الديمو'));
     }
 
+    public function test_telegram_says_who_opened_the_demo_and_what_they_did(): void
+    {
+        $this->withHeaders(['User-Agent' => 'Mozilla/5.0 (X11; Linux x86_64) HeadlessChrome/130.0 Safari/537.36'])->post(route('demo.start'));
+        Http::assertSent(fn ($r) => str_contains($r['text'] ?? '', 'زائر فتح الديمو') && str_contains($r['text'], 'أداة / بوت') && str_contains($r['text'], 'HeadlessChrome'));
+        auth()->logout();
+
+        $this->withHeaders([
+            'User-Agent' => 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 Version/27.3 Mobile/15E148 Safari/604.1',
+            'Accept-Language' => 'ar-AE,ar;q=0.9', 'Sec-Fetch-Site' => 'same-origin', 'Referer' => 'https://www.google.com/',
+        ])->post(route('demo.start'));
+        Http::assertSent(fn ($r) => str_contains($r['text'] ?? '', 'شخص حقيقي') && str_contains($r['text'], 'iPhone · Safari') && str_contains($r['text'], 'www.google.com'));
+
+        \App\Models\ActivityLog::record('invoice.created', 'إنشاء فاتورة INV-9');
+        Http::assertSent(fn ($r) => str_contains($r['text'] ?? '', 'إنشاء فاتورة INV-9') && str_contains($r['text'], 'iPhone'));
+    }
+
     public function test_the_demo_never_sends_real_messages(): void
     {
         Mail::fake();
