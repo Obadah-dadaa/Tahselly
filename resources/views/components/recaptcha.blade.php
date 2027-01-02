@@ -4,11 +4,14 @@
     <div {{ $attributes->merge(['class' => 'text-[11px] leading-5 text-slate-400']) }}>
         <input type="hidden" name="g-recaptcha-response" data-recaptcha="{{ $action }}">
         @error('recaptcha')<p class="mb-1 text-sm text-rose-600">{{ $message }}</p>@enderror
-        {{ __('هذا الموقع محمي بـ reCAPTCHA وتنطبق عليه') }}
-        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" class="underline">{{ __('سياسة الخصوصية') }}</a>
-        {{ __('و') }}
-        <a href="https://policies.google.com/terms" target="_blank" rel="noopener" class="underline">{{ __('شروط الخدمة') }}</a>
-        {{ __('من Google.') }}
+        {{-- Guests see Google's notice once, at the bottom of the page (x-visit-check) --}}
+        @auth
+            {{ __('هذا الموقع محمي بـ reCAPTCHA وتنطبق عليه') }}
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" class="underline">{{ __('سياسة الخصوصية') }}</a>
+            {{ __('و') }}
+            <a href="https://policies.google.com/terms" target="_blank" rel="noopener" class="underline">{{ __('شروط الخدمة') }}</a>
+            {{ __('من Google.') }}
+        @endauth
     </div>
     @once
         <style>.grecaptcha-badge { visibility: hidden !important; }</style>

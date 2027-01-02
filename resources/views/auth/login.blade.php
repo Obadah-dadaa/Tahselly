@@ -71,5 +71,6 @@
         </div>
     </div>
 </div>
+    <x-visit-check />
 </body>
 </html>
