@@ -72,7 +72,7 @@ class SiteVisitsTest extends TestCase
         ]);
         $browser = ['User-Agent' => 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) Version/27.3 Mobile Safari/604.1'];
 
-        $this->withHeaders($browser)->get('/ar')->assertSee('grecaptcha.execute', false)->assertSee('visit-check', false);
+        $this->withHeaders($browser)->get('/ar')->assertSee('grecaptcha.execute', false)->assertSee('visit-check', false)->assertSee('policies.google.com/terms', false);
         $this->withHeaders($browser)->post(route('visit.check'), ['token' => 'abc'])->assertNoContent();
         $this->withHeaders($browser)->post(route('visit.check'), ['token' => 'abc']); // once a day only
 
